@@ -19,3 +19,20 @@ The current project launcher configures public tool paths only. Real local secre
 Keep bootstrap endpoints/listeners explicitly reviewed for the active environment; no auto-topic/resource creation or public listener should be enabled merely because defaults exist. Bound retries/timeouts/queues and define rollback/migration of changed property names before using them. Avoid renaming a setting without checking files, env, command-line, tests and deployment consumers.
 
 Documentary review covered valid typed syntax, missing required input, malformed units/ranges, competing sources, profile confusion and sensitive diagnostics. None was an executed Spring binding test. [Evidence](../testing/evidence/P1-031-review.md) distinguishes requirements from implementation. Actual binding, startup, negative and precedence tests belong to owning service tasks; rollback here is a reviewed policy correction.
+
+## Current starter configuration (P2-017)
+
+The independent non-web starter now implements one project setting plus a framework application name in `applications/lab-starter/src/main/resources/application.properties`. The earlier P1 policy review above remains historical; actual binding evidence is [P2-017](../testing/evidence/P2-017-review.md).
+
+| Key | Packaged default | Consumer / constraint |
+|---|---|---|
+| `spring.application.name` | `kafka-lab-starter` | Framework metadata; not a listener address or identity credential. |
+| `lab.starter.learning-objective` | `Learn native Kafka clients before Spring Kafka.` | `StarterProperties` record, injected through `ConfiguredLearningObjective` into `LearningGuide`; required, non-blank public text. |
+
+`@EnableConfigurationProperties` explicitly registers the record for typed constructor binding. The record is not a regular `@Component`; its single canonical constructor needs no extra `@ConstructorBinding`. The existing compiler retains parameter names. A compact-constructor invariant rejects null/blank without embedding the input value in its own error message. No Bean Validation provider or metadata processor was added. Full constraint/unknown-setting/security validation remains P2-031; in particular, unrecognized settings are not rejected by default, so a typo may leave the packaged default effective.
+
+The five-source WSL experiment verifies packaged defaults < added external file < OS environment < JVM system property < CLI, using typed record and injected-guide values. This is the exercised subset, not the complete Boot precedence list. The environment spelling for this kebab key is **`LAB_STARTER_LEARNINGOBJECTIVE`**: dots become underscores and the dash is removed. JVM `-D` options go before `-jar`; application `--` options follow the JAR. Keep using the root-working-directory WSL launcher so relative file paths remain predictable.
+
+`spring.config.additional-location` augments config data; `spring.config.location` replaces default locations. An optional missing replacement file still leaves the objective missing: optionality of a file is not optionality of the required setting. Startup tests verify this and blank override rejection. No profile or secret is configured. Examples contain only synthetic public values; never use CLI or record dumps for secrets. Framework failure diagnostics can include rejected values even though the compact-constructor message omits them, and generated record `toString()` is not a redaction mechanism.
+
+Rollback is an ordinary task revert followed by both builds. The local fixed provider was renamed when it became configurable; use `clean verify` to avoid stale deleted class files producing duplicate candidates. There is no schema/data migration or external consumer to update, and shared caches should not be deleted. See [starter commands](../../applications/lab-starter/README.md) and [learning note](../learning-notes/P2/P2-017.md).
