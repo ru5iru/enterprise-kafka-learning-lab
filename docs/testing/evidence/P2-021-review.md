@@ -1,7 +1,7 @@
 # P2-021 verification
 
 **Date:** 2026-12-04 (Asia/Colombo). **Reviewer:** executing agent; self-review, no independent approval.
-**Base main:** `10ad378501a93a57ad0a03a7b92d597748823c8b`. P2-020 Done and PR #13 verified merged with original head `140c904ef8527aff797855b2ef1724034614e4de. Synced main after clean-tree/tip checks; verified ancestry/content, worktrees, protection and no open source PR before deleting only feat/P2-020-request-validation locally/remotely. Intentional unmerged test/P1-043-ci-failure-probe preserved. New branch feat/P2-021-global-exception-handler.
+**Base main:** `10ad378501a93a57ad0a03a7b92d597748823c8b`. P2-020 Done and PR #13 verified merged with original head `140c904ef8527aff797855b2ef1724034614e4de`. Synced main after clean-tree/tip checks; verified ancestry/content, worktrees, protection and no open source PR before deleting only feat/P2-020-request-validation locally/remotely. Intentional unmerged test/P1-043-ci-failure-probe preserved. New branch feat/P2-021-global-exception-handler.
 
 ## Scope and source review
 
