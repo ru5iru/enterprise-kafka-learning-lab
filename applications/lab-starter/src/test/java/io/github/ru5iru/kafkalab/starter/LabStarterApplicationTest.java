@@ -19,6 +19,9 @@ class LabStarterApplicationTest {
         try (var context = application.run()) {
             assertTrue(context.isActive());
             assertNotNull(context.getBean(LabStarterApplication.class));
+            assertEquals(
+                    "kafka-lab-starter",
+                    context.getEnvironment().getProperty("spring.application.name"));
             assertEquals(1, context.getBeansOfType(LearningObjectiveSource.class).size());
             assertEquals(
                     "Learn native Kafka clients before Spring Kafka.",
