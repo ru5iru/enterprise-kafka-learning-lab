@@ -1,6 +1,6 @@
 # P2 Java and Spring Boot learning
 
-These are task-specific concept reviews, isolated WSL experiments and the P2-014 Spring Boot bootstrap. The CSV determines completion; this partial sequence does not satisfy the full P2 application/container phase gate. P2-015 documents lifecycle using temporary probes; P2-016 implements constructor injection, P2-017 configures application properties, and P2-018 adds explicit local/ci environment profiles. REST and container lessons remain separate tasks. Use the existing Windows checkout and execute Java/Maven in Ubuntu WSL.
+These are task-specific concept reviews, isolated WSL experiments and the P2-014 Spring Boot bootstrap. The CSV determines completion; this partial sequence does not satisfy the full P2 application/container phase gate. P2-015 documents lifecycle using temporary probes; P2-016 implements constructor injection, P2-017 configures application properties, and P2-018 adds explicit local/ci environment profiles. P2-019 adds a loopback JSON endpoint and managed servlet runtime; container and further REST lessons remain separate tasks. Use the existing Windows checkout and execute Java/Maven in Ubuntu WSL.
 
 | Task | Review | Verification |
 |---|---|---|
@@ -22,3 +22,4 @@ These are task-specific concept reviews, isolated WSL experiments and the P2-014
 | P2-016 | [Implement dependency injection](P2-016.md) | [Evidence](../../testing/evidence/P2-016-review.md) |
 | P2-017 | [Configure application properties](P2-017.md) | [Evidence](../../testing/evidence/P2-017-review.md) |
 | P2-018 | [Implement environment profiles](P2-018.md) | [Evidence](../../testing/evidence/P2-018-review.md) |
+| P2-019 | [Create REST endpoint](P2-019.md) | [Evidence](../../testing/evidence/P2-019-review.md) |

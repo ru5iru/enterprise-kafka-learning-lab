@@ -15,7 +15,9 @@ class ApplicationPropertiesTest {
     void commandLineOverridesThePackagedObjective() {
         try (var context =
                 new SpringApplication(LabStarterApplication.class)
-                        .run("--lab.starter.learning-objective=Synthetic CLI objective")) {
+                        .run(
+                                "--spring.main.web-application-type=none",
+                                "--lab.starter.learning-objective=Synthetic CLI objective")) {
             assertEquals(
                     "Synthetic CLI objective", context.getBean(LearningGuide.class).objective());
         }
@@ -28,7 +30,9 @@ class ApplicationPropertiesTest {
                         BeanCreationException.class,
                         () ->
                                 new SpringApplication(LabStarterApplication.class)
-                                        .run("--lab.starter.learning-objective="));
+                                        .run(
+                                                "--spring.main.web-application-type=none",
+                                                "--lab.starter.learning-objective="));
 
         assertInvalidObjective(failure);
     }
@@ -41,6 +45,7 @@ class ApplicationPropertiesTest {
                         () ->
                                 new SpringApplication(LabStarterApplication.class)
                                         .run(
+                                                "--spring.main.web-application-type=none",
                                                 "--spring.config.location=optional:classpath:/p217-absent.properties"));
 
         assertInvalidObjective(failure);

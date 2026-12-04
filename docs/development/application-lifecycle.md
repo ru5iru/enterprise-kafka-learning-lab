@@ -1,5 +1,7 @@
 # Spring Boot application lifecycle
 
+**Historical experiment scope:** The P2-015 observations below describe the then non-web application. P2-019 now adds an embedded HTTP server that keeps the process alive until stopped; see [ADR-0016](../architecture/decisions/0016-loopback-learning-http-endpoint.md) and [current commands](../../applications/lab-starter/README.md). Earlier event/callback observations are retained as dated evidence, not assertions that the current web process exits immediately.
+
 P2-015 studies the existing [non-web starter](../../applications/lab-starter/README.md), using Spring Boot **4.2.0**, Spring Framework **7.1.0**, Java **25.0.5.1** and Maven **3.10.2**. Develop in the Windows checkout and execute Java/Maven in Ubuntu WSL. This is a concept guide with temporary experiments, not a change to the application, its dependencies or its deployment model. [ADR-0015](../architecture/decisions/0015-minimal-spring-boot-starter.md) still applies; no new architecture decision is required.
 
 ## Three lifetimes to distinguish
