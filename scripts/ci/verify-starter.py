@@ -22,7 +22,7 @@ def verify():
             raise ValueError("Starter tests failed, errored or skipped")
     if total < 1:
         raise ValueError("No starter tests executed")
-    print(f"PASS: starter context smoke test: {total} tests, zero failures/errors/skips")
+    print(f"PASS: starter tests: {total} tests, zero failures/errors/skips")
 
     artifact = target / "lab-starter-0.1.0-SNAPSHOT.jar"
     with ZipFile(artifact) as jar:

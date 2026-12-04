@@ -1,6 +1,6 @@
 # P2 Java and Spring Boot learning
 
-These are task-specific concept reviews, isolated WSL experiments and the P2-014 Spring Boot bootstrap. The CSV determines completion; this partial sequence does not satisfy the full P2 application/container phase gate. P2-015 documents lifecycle using temporary probes; DI, configuration, REST and container lessons remain separate tasks. Use the existing Windows checkout and execute Java/Maven in Ubuntu WSL.
+These are task-specific concept reviews, isolated WSL experiments and the P2-014 Spring Boot bootstrap. The CSV determines completion; this partial sequence does not satisfy the full P2 application/container phase gate. P2-015 documents lifecycle using temporary probes; P2-016 implements a constructor-injection exercise. Configuration, REST and container lessons remain separate tasks. Use the existing Windows checkout and execute Java/Maven in Ubuntu WSL.
 
 | Task | Review | Verification |
 |---|---|---|
@@ -19,3 +19,4 @@ These are task-specific concept reviews, isolated WSL experiments and the P2-014
 | P2-013 | [SLF4J logging](P2-013.md) | [Evidence](../../testing/evidence/P2-013-review.md) |
 | P2-014 | [Create Spring Boot application](P2-014.md) | [Evidence](../../testing/evidence/P2-014-review.md) |
 | P2-015 | [Understand application lifecycle](P2-015.md) | [Evidence](../../testing/evidence/P2-015-review.md) |
+| P2-016 | [Implement dependency injection](P2-016.md) | [Evidence](../../testing/evidence/P2-016-review.md) |
