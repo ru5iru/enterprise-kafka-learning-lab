@@ -58,14 +58,22 @@ class EnvironmentProfilesTest {
                         IllegalStateException.class,
                         () ->
                                 new SpringApplication(LabStarterApplication.class)
-                                        .run("--spring.profiles.active=invalid/profile"));
+                                        .run(
+                                                "--spring.main.web-application-type=none",
+                                                "--spring.profiles.active=invalid/profile"));
         assertTrue(failure.getMessage().contains("spring.profiles.active"));
         var cause = assertInstanceOf(IllegalStateException.class, failure.getCause());
         assertTrue(cause.getMessage().contains("invalid/profile"));
     }
 
+    private static SpringApplication nonWebApplication() {
+        var application = new SpringApplication(LabStarterApplication.class);
+        application.setWebApplicationType(org.springframework.boot.WebApplicationType.NONE);
+        return application;
+    }
+
     private static void assertConfiguration(String objective, String[] profiles, String... args) {
-        try (var context = new SpringApplication(LabStarterApplication.class).run(args)) {
+        try (var context = nonWebApplication().run(args)) {
             assertArrayEquals(profiles, context.getEnvironment().getActiveProfiles());
             assertEquals(
                     "kafka-lab-starter",

@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """Check the packaged starter, test discovery and fail-fast startup without raw logs."""
+import http.client
+import ipaddress
+import json
 import os
+import re
+import socket
+import tempfile
+import time
 import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -37,9 +44,14 @@ def verify():
         libraries = [name for name in jar.namelist() if name.startswith("BOOT-INF/lib/")]
         if "BOOT-INF/lib/spring-boot-4.2.0.jar" not in libraries:
             raise ValueError("Wrong Spring Boot runtime version")
-        forbidden = ("junit", "surefire", "tomcat", "jetty", "spring-web", "spring-kafka", "kafka-clients", "postgresql")
+        forbidden = ("junit", "surefire", "jetty", "spring-webflux", "spring-kafka", "kafka-clients", "postgresql", "spring-boot-actuator")
         if any(part in name for part in forbidden for name in libraries):
-            raise ValueError("Unexpected test/web/Kafka/database runtime dependency")
+            raise ValueError("Unexpected test/reactive/Kafka/database/Actuator runtime dependency")
+        for required in ("spring-boot-webmvc-4.2.0.jar", "spring-webmvc-7.1.0.jar"):
+            if "BOOT-INF/lib/" + required not in libraries:
+                raise ValueError("Required managed MVC runtime dependency missing")
+        if not any("tomcat-embed-core-" in name for name in libraries):
+            raise ValueError("Embedded Tomcat missing")
         for profile in ("local", "ci"):
             if f"BOOT-INF/classes/application-{profile}.properties" not in jar.namelist():
                 raise ValueError("Packaged environment profile missing")
@@ -47,19 +59,16 @@ def verify():
 
     java = Path(os.environ["JAVA_HOME"]) / "bin/java"
     command = [str(java), "-jar", str(artifact)]
-    # The child inherits the Linux launcher environment; no shell interpolation or background server.
-    success = subprocess.run(command, capture_output=True, text=True, timeout=30)
-    if success.returncode != 0 or "Started LabStarterApplication" not in success.stdout:
-        raise ValueError("Packaged starter did not start and exit successfully")
-    print("PASS: packaged java -jar startup marker and normal exit within 30 seconds")
-
-    for profile in ("local", "ci"):
-        selected = subprocess.run(command + [f"--spring.profiles.active={profile}"],
-                                  capture_output=True, text=True, timeout=30)
-        if (selected.returncode != 0 or "Started LabStarterApplication" not in selected.stdout
-                or f'profile is active: "{profile}"' not in selected.stdout):
-            raise ValueError("Packaged environment profile did not activate and exit successfully")
-    print("PASS: packaged local/ci profile resources, activation markers and normal exits")
+    cases = [
+        ([], "Learn native Kafka clients before Spring Kafka."),
+        (["--spring.profiles.active=local"], "Practice native Kafka client foundations in the local lab."),
+        (["--spring.profiles.active=ci"], "Verify repeatable Kafka learning experiments in CI."),
+        (["--lab.starter.learning-objective=Synthetic \"quoted\" text\nwith a newline"],
+         'Synthetic "quoted" text\nwith a newline'),
+    ]
+    for arguments, objective in cases:
+        verify_http_server(command, arguments, objective)
+    print("PASS: base/local/ci/escaped override JSON over HTTP; loopback listeners; owned servers stopped")
 
     failure = subprocess.run(command + ["--spring.main.banner-mode=invalid"],
                              capture_output=True, text=True, timeout=30)
@@ -67,6 +76,98 @@ def verify():
     if failure.returncode == 0 or "APPLICATION FAILED TO START" not in output or "invalid" not in output:
         raise ValueError("Malformed Boot option did not fail visibly")
     print("PASS: malformed banner-mode rejected with nonzero exit and startup failure diagnostic")
+
+    with socket.socket() as occupied:
+        occupied.bind(("127.0.0.1", 0))
+        occupied.listen(1)
+        port = occupied.getsockname()[1]
+        collision = subprocess.run(command + [f"--server.port={port}"],
+                                   capture_output=True, text=True, timeout=30)
+        output = collision.stdout + collision.stderr
+        if (collision.returncode == 0 or "APPLICATION FAILED TO START" not in output
+                or "already in use" not in output):
+            raise ValueError("Occupied loopback port did not cause a visible startup failure")
+    print("PASS: occupied loopback port rejected with nonzero exit and startup failure diagnostic")
+
+
+def request(port, method, path, accept="application/json"):
+    connection = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+    try:
+        connection.request(method, path, headers={"Accept": accept})
+        response = connection.getresponse()
+        body = response.read(65537)
+        if len(body) > 65536:
+            raise ValueError("HTTP verification response exceeded its bound")
+        return response.status, dict(response.getheaders()), body
+    finally:
+        connection.close()
+
+
+def verify_http_server(command, arguments, objective):
+    # File-backed capture avoids a full pipe deadlocking a persistent server; publish no raw logs.
+    with tempfile.NamedTemporaryFile(mode="w+t", encoding="utf-8") as log:
+        process = subprocess.Popen(command + ["--server.port=0", *arguments],
+                                   stdout=log, stderr=subprocess.STDOUT, text=True)
+        try:
+            deadline = time.monotonic() + 30
+            port = None
+            while time.monotonic() < deadline:
+                with open(log.name, encoding="utf-8") as reader:
+                    output = reader.read(2 * 1024 * 1024 + 1)
+                if len(output) > 2 * 1024 * 1024:
+                    raise ValueError("Startup verification log exceeded its bound")
+                match = re.search(r"Tomcat started on port (\d+)", output)
+                if match and "Started LabStarterApplication" in output:
+                    port = int(match.group(1))
+                    break
+                if process.poll() is not None:
+                    raise ValueError("Packaged HTTP server exited before successful startup")
+                time.sleep(0.1)
+            if port is None:
+                raise ValueError("Packaged HTTP server startup exceeded 30 seconds")
+            listeners = subprocess.run(["ss", "-H", "-ltn", "sport", "=", f":{port}"],
+                                       capture_output=True, text=True, timeout=5, check=True)
+            addresses = [line.split()[3] for line in listeners.stdout.splitlines()]
+            normalized = []
+            for address in addresses:
+                host, bound_port = address.rsplit(":", 1)
+                ip = ipaddress.ip_address(host.strip("[]"))
+                if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped:
+                    ip = ip.ipv4_mapped
+                normalized.append((str(ip), int(bound_port)))
+            if normalized != [("127.0.0.1", port)]:
+                raise ValueError("Expected one loopback listener, never a wildcard")
+            if any("::ffff:" in address for address in addresses):
+                print("PASS: IPv4-mapped IPv6 socket normalizes to the configured IPv4 loopback")
+            status, headers, body = request(port, "GET", "/api/learning-objective")
+            if (status != 200 or headers.get("Content-Type", "").split(";")[0] != "application/json"
+                    or json.loads(body) != {"objective": objective}):
+                raise ValueError("HTTP objective representation did not match resolved configuration")
+            status, _, body = request(port, "HEAD", "/api/learning-objective")
+            if status != 200 or body != b"":
+                raise ValueError("HEAD did not retain GET semantics without a body")
+            status, headers, _ = request(port, "POST", "/api/learning-objective")
+            if status != 405 or "GET" not in headers.get("Allow", ""):
+                raise ValueError("Unsupported method was not rejected with Allow")
+            status, _, body = request(port, "GET", "/api/absent")
+            if status != 404 or {"trace", "exception"}.intersection(json.loads(body)):
+                raise ValueError("Unknown path failed status or scoped error-disclosure check")
+            if request(port, "GET", "/api/learning-objective", "application/xml")[0] != 406:
+                raise ValueError("Unsupported representation was not rejected")
+            if process.poll() is not None:
+                raise ValueError("HTTP server did not remain running after requests")
+        finally:
+            if process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait(timeout=5)
+                    raise ValueError("Owned HTTP server required forced cleanup") from None
+            if process.returncode not in (0, 143, -15):
+                raise ValueError("Owned HTTP server exited unexpectedly")
+
 
 
 if __name__ == "__main__":
