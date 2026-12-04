@@ -40,6 +40,9 @@ def verify():
         forbidden = ("junit", "surefire", "tomcat", "jetty", "spring-web", "spring-kafka", "kafka-clients", "postgresql")
         if any(part in name for part in forbidden for name in libraries):
             raise ValueError("Unexpected test/web/Kafka/database runtime dependency")
+        for profile in ("local", "ci"):
+            if f"BOOT-INF/classes/application-{profile}.properties" not in jar.namelist():
+                raise ValueError("Packaged environment profile missing")
     print("PASS: executable Boot 4.2.0 JAR, Java 25 bytecode, scoped runtime dependencies")
 
     java = Path(os.environ["JAVA_HOME"]) / "bin/java"
@@ -49,6 +52,14 @@ def verify():
     if success.returncode != 0 or "Started LabStarterApplication" not in success.stdout:
         raise ValueError("Packaged starter did not start and exit successfully")
     print("PASS: packaged java -jar startup marker and normal exit within 30 seconds")
+
+    for profile in ("local", "ci"):
+        selected = subprocess.run(command + [f"--spring.profiles.active={profile}"],
+                                  capture_output=True, text=True, timeout=30)
+        if (selected.returncode != 0 or "Started LabStarterApplication" not in selected.stdout
+                or f'profile is active: "{profile}"' not in selected.stdout):
+            raise ValueError("Packaged environment profile did not activate and exit successfully")
+    print("PASS: packaged local/ci profile resources, activation markers and normal exits")
 
     failure = subprocess.run(command + ["--spring.main.banner-mode=invalid"],
                              capture_output=True, text=True, timeout=30)
