@@ -1,6 +1,6 @@
 # Spring Boot learning starter
 
-P2-019 exposes one read-only learning resource through Spring MVC and embedded Tomcat. This independently built application has no Kafka client, broker, database, Actuator, business service or container image. HTTP is unauthenticated and unencrypted; keep the default loopback binding. Profile names do not establish a security boundary.
+P2-019 exposes the configured learning objective through Spring MVC and embedded Tomcat; P2-020 adds a stateless, validated preview request. This independently built application has no Kafka client, broker, database, Actuator, business service or container image. HTTP is unauthenticated and unencrypted; keep the default loopback binding. Profile names do not establish a security boundary.
 
 Keep editing the existing Windows checkout; run Java/Maven and the application inside Ubuntu WSL using the [pinned environment](../../docs/development/wsl-setup.md). From repository root in WSL:
 
@@ -21,7 +21,28 @@ curl --fail-with-body --silent --show-error http://127.0.0.1:8080/api/learning-o
 {"objective":"Learn native Kafka clients before Spring Kafka."}
 ```
 
-`GET /api/learning-objective` returns 200 and `application/json`. The controller constructor receives `LearningGuide`; it returns a tiny response record containing only public objective text. Boot's Jackson converter handles JSON encoding. The typed configuration object and environment are never returned. No request body or configurable query input is part of the contract. Framework HTTP behavior includes HEAD without a body, unsupported POST returning 405 with Allow, an unknown path returning 404 and an unsupported Accept representation returning 406. Custom request validation/error contracts remain P2-020/P2-021; this does not implement an Order API or Kafka publication.
+`GET /api/learning-objective` returns 200 and `application/json`. The controller constructor receives `LearningGuide`; it returns a tiny response record containing only public objective text. Boot's Jackson converter handles JSON encoding. The typed configuration object and environment are never returned. The GET contract has no request body or configurable query input. Framework HTTP behavior includes HEAD without a body, unsupported POST returning 405 with Allow, an unknown path returning 404 and an unsupported Accept representation returning 406. Preview body validation is described below; custom global errors remain P2-021; this does not implement an Order API or Kafka publication.
+
+## Validated preview (P2-020)
+
+`POST /api/learning-objective/preview` consumes JSON and returns200/application/json with the accepted public text. It is a validation exercise: no stored resource is created, the configured GET value is never changed, and nothing is published to Kafka. With the application running, from a second WSL terminal:
+
+```bash
+curl --fail-with-body --silent --show-error \
+  -H 'Content-Type: application/json' \
+  --data '{"objective":"Practice a synthetic public objective"}' \
+  http://127.0.0.1:8080/api/learning-objective/preview
+```
+
+```json
+{"objective":"Practice a synthetic public objective"}
+```
+
+The nested request record combines `@NotBlank` (null/empty/whitespace rejection) with `@Size(max=160)` on objective; `@Valid @RequestBody` triggers the managed provider before the controller runs. Accepted surrounding whitespace is preserved. Length counts Java String UTF-16 units after deserialization, not UTF-8 bytes or user-perceived characters: 80 supplementary characters occupy 160 units. The limit belongs to preview input; it does not add a 160 limit to the separate configured GET property.
+
+Missing/null/blank/over-limit objectives return 400. Empty/null-root/malformed/wrong-shape JSON returns 400; unsupported request Content-Type returns 415 and unsupported response Accept returns 406. Errors use framework defaults; no application-specific error envelope or global handler exists yet. Input constraints are not a strict raw-JSON schema: mapper coercion/unknown-property defaults are unchanged and not certified. The 160 limit is a field rule, not a request-byte/rate/DoS limit. Only send public synthetic text: success intentionally echoes it, and loopback HTTP is unauthenticated/unencrypted.
+
+A real test found that DefaultHandlerExceptionResolver WARN output included rejected values. Base properties now set only that class logger to ERROR. This removes its expected 4xx warnings while retaining error statuses and unrelated logging; it is not general redaction. Trusted overrides can undo the mitigation. Packaged checks verify one synthetic rejected marker is absent from client errors and captured logs; no broad DLP guarantee. Safe error contracts/structured observations remain P2-021/P2-022. See [ADR-0017](../../docs/architecture/decisions/0017-validated-learning-preview.md), [learning record](../../docs/learning-notes/P2/P2-020.md) and [executed evidence](../../docs/testing/evidence/P2-020-review.md).
 
 ## Runtime configuration
 
@@ -53,7 +74,7 @@ A valid unknown `locla` remains active and uses base data; there is no allowlist
 
 The root reactor builds only the tooling probe. `-f` selects this application independently; its parent resolves from the checkout without `mvn install`. Use the root-working-directory launcher for consistent settings/quality paths. The checksum-pinned Maven 3.10.2 wrapper uses the Linux user's `.m2/wrapper/dists` cache. Do not install Windows build dependencies or run `mvnw.cmd`. The wrapper trusts a populated cache; protect it and investigate checksum/TLS failures without disabling checks. No Docker or PostgreSQL server is needed.
 
-`clean verify` runs Enforcer, formatting, Checkstyle, Java 25 compilation, 15 JUnit tests and executable packaging. Two real-server tests exercise servlet startup, JSON and HTTP rejections; 13 binding/profile/DI tests retain their earlier behavior, with binding/profile contexts explicitly non-web. The CLI verifier runs after build: it checks reports, bytecode/runtime scope and both profile resources, then starts four owned JAR processes on OS-assigned ports. It verifies base/local/ci/escaped public override JSON, loopback listeners using `ss`, GET/HEAD/405/404/406, continued service and bounded SIGTERM cleanup. It separately checks malformed banner-mode and occupied-port startup failures. Raw captured logs are discarded; fixed summaries and sanitized XML are published. This is HTTP/package verification, not a vulnerability or load test.
+`clean verify` runs Enforcer, formatting, Checkstyle, Java 25 compilation, 18 JUnit tests and executable packaging. Two real-server tests exercise servlet startup/HTTP, and three request-validation tests cover boundaries, rejected bodies and stateless behavior; 13 binding/profile/DI tests retain their earlier behavior, with binding/profile contexts explicitly non-web. The CLI verifier runs after build: it checks reports, bytecode/runtime scope and both profile resources, then starts four owned JAR processes on OS-assigned ports. It verifies base/local/ci/escaped public override JSON, loopback listeners using `ss`, GET/HEAD/405/404/406, continued service and bounded SIGTERM cleanup. Each server also exercises the validated preview matrix and verifies the configured GET is unchanged and a rejected synthetic marker is absent from captured logs/responses. It separately checks malformed banner-mode and occupied-port startup failures. Raw captured logs are discarded; fixed summaries and sanitized XML are published. This is HTTP/package verification, not a vulnerability or load test.
 
 If port 8080 is occupied, stop only a process you own or choose a reviewed free port; never kill arbitrary Java processes. A `.jar.original` file lacks Boot's executable layout; run the repackaged JAR. Formatting can be corrected with `bash scripts/wsl/lab.sh sh mvnw -f applications/lab-starter/pom.xml spotless:apply`, followed by diff review and verification. The existing Spotless/JDK Unsafe warning remains. WSL currently defaults to UID0; no non-root runtime claim is made.
 
