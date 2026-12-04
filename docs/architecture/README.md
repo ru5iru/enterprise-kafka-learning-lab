@@ -27,5 +27,6 @@ Use the [ADR process](decisions/README.md) and [template](decisions/0000-templat
 15. [Independent non-web Spring Boot starter](decisions/0015-minimal-spring-boot-starter.md).
 16. [Loopback learning-objective HTTP endpoint](decisions/0016-loopback-learning-http-endpoint.md).
 17. [Validated stateless learning preview](decisions/0017-validated-learning-preview.md).
+18. [Safe global MVC error responses](decisions/0018-safe-global-http-errors.md).
 
 Version choices have dated sources and compatibility limits. P1 installs/verifies the WSL development tools and CI tooling module. P2-014 introduced a local non-web starter; P2-019 evolves it to a loopback HTTP learning endpoint; Kafka broker, business services, database and deployment remain future work. Update affected diagrams and task learning notes when behavior changes; do not silently rewrite the original roadmap. Return to [documentation index](../README.md).
