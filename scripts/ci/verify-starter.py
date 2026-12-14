@@ -41,6 +41,8 @@ def verify():
         bytecode = jar.read("BOOT-INF/classes/io/github/ru5iru/kafkalab/starter/LabStarterApplication.class")
         if bytecode[:4] != b"\xca\xfe\xba\xbe" or int.from_bytes(bytecode[6:8], "big") != 69:
             raise ValueError("Starter must target Java 25")
+        if any("/httpfailure/" in name for name in jar.namelist()):
+            raise ValueError("Test-only fault controller leaked into packaged application")
         libraries = [name for name in jar.namelist() if name.startswith("BOOT-INF/lib/")]
         if "BOOT-INF/lib/spring-boot-4.2.0.jar" not in libraries:
             raise ValueError("Wrong Spring Boot runtime version")
@@ -71,7 +73,8 @@ def verify():
     for arguments, objective in cases:
         verify_http_server(command, arguments, objective)
     print("PASS: base/local/ci/escaped override JSON over HTTP; loopback listeners; owned servers stopped")
-    print("PASS: validated preview boundaries/invalid bodies/media types; GET unchanged; rejected input absent from captured logs")
+    print("PASS: safe ProblemDetail schema/codes for 400/404/405/406/415; preserved headers; no request disclosure")
+    print("PASS: validated preview boundaries; GET unchanged; synthetic rejected/malformed/path input absent from captured logs")
 
     failure = subprocess.run(command + ["--spring.main.banner-mode=invalid"],
                              capture_output=True, text=True, timeout=30)
@@ -152,18 +155,19 @@ def verify_http_server(command, arguments, objective):
             status, _, body = request(port, "HEAD", "/api/learning-objective")
             if status != 200 or body != b"":
                 raise ValueError("HEAD did not retain GET semantics without a body")
-            status, headers, _ = request(port, "POST", "/api/learning-objective")
-            if status != 405 or "GET" not in headers.get("Allow", ""):
-                raise ValueError("Unsupported method was not rejected with Allow")
-            status, _, body = request(port, "GET", "/api/absent")
-            if status != 404 or {"trace", "exception"}.intersection(json.loads(body)):
-                raise ValueError("Unknown path failed status or scoped error-disclosure check")
-            if request(port, "GET", "/api/learning-objective", "application/xml")[0] != 406:
-                raise ValueError("Unsupported representation was not rejected")
+            response = request(port, "POST", "/api/learning-objective")
+            verify_problem(response, 405, "METHOD_NOT_ALLOWED")
+            if "GET" not in response[1].get("Allow", ""):
+                raise ValueError("Unsupported method lost its Allow header")
+            verify_problem(request(port, "GET", "/api/SyntheticPathP221?input=SyntheticQueryP221"),
+                           404, "NOT_FOUND")
+            verify_problem(request(port, "GET", "/api/learning-objective", "application/xml"),
+                           406, "NOT_ACCEPTABLE")
             verify_preview(port, objective)
             with open(log.name, encoding="utf-8") as reader:
                 captured = reader.read(2 * 1024 * 1024 + 1)
-            if "RejectedSyntheticP220-" in captured:
+            if any(marker in captured for marker in ("RejectedSyntheticP220-", "SyntheticMalformedP221",
+                                                       "SyntheticPathP221", "SyntheticQueryP221")):
                 raise ValueError("Framework validation logging disclosed rejected request content")
             if process.poll() is not None:
                 raise ValueError("HTTP server did not remain running after requests")
@@ -180,6 +184,37 @@ def verify_http_server(command, arguments, objective):
                 raise ValueError("Owned HTTP server exited unexpectedly")
 
 
+def verify_problem(response, expected_status, code):
+    status, headers, body = response
+    details = {
+        "INVALID_REQUEST": "Request validation failed.",
+        "INVALID_BODY": "The request could not be read.",
+        "NOT_FOUND": "The requested resource was not found.",
+        "METHOD_NOT_ALLOWED": "Use a supported HTTP method.",
+        "NOT_ACCEPTABLE": "No supported response representation was requested.",
+        "UNSUPPORTED_MEDIA_TYPE": "Use a supported request content type.",
+    }
+    error = json.loads(body)
+    if (status != expected_status
+            or headers.get("Content-Type", "").split(";")[0] != "application/problem+json"
+            or set(error) != {"type", "title", "status", "detail", "code"}
+            or error["type"] != "about:blank" or error["status"] != status
+            or error["title"] != http.client.responses[status]
+            or error["code"] != code or error["detail"] != details[code]):
+        checks = {
+            "status": status == expected_status,
+            "media": headers.get("Content-Type", "").split(";")[0] == "application/problem+json",
+            "fields": set(error) == {"type", "title", "status", "detail", "code"},
+            "type": error.get("type") == "about:blank",
+            "body_status": error.get("status") == status,
+            "title": error.get("title") == http.client.responses[status],
+            "code": error.get("code") == code,
+            "detail": error.get("detail") == details[code],
+        }
+        raise ValueError(f"ProblemDetail {expected_status} failed checks: "
+                         + ",".join(name for name, passed in checks.items() if not passed))
+
+
 def verify_preview(port, configured_objective):
     path = "/api/learning-objective/preview"
     # Length limits apply to Java String UTF-16 units, not bytes or grapheme clusters.
@@ -194,18 +229,16 @@ def verify_preview(port, configured_objective):
                json.dumps({"objective": "x" * 161}).encode(),
                json.dumps({"objective": chr(0x1F600) * 81}).encode(),
                json.dumps({"objective": "RejectedSyntheticP220-" + "x" * 160}).encode(),
-               b"", b"null", b"{bad", b"[]", b'{"objective":{}}']
-    for payload in invalid:
-        status, _, body = request(port, "POST", path, body=payload, content_type="application/json")
-        error = json.loads(body)
-        if (status != 400 or {"trace", "exception", "message", "errors"}.intersection(error)
-                or b"RejectedSyntheticP220-" in body):
-            raise ValueError("Invalid preview failed status or scoped disclosure checks")
-    if request(port, "POST", path, body=b"Synthetic public text", content_type="text/plain")[0] != 415:
-        raise ValueError("Preview accepted an unsupported request content type")
-    if request(port, "POST", path, accept="application/xml", body=b'{"objective":"x"}',
-               content_type="application/json")[0] != 406:
-        raise ValueError("Preview accepted an unsupported response representation")
+               b"", b"null", b"{SyntheticMalformedP221", b"[]", b'{"objective":{}}']
+    for index, payload in enumerate(invalid):
+        response = request(port, "POST", path, body=payload, content_type="application/json")
+        verify_problem(response, 400, "INVALID_REQUEST" if index < 7 else "INVALID_BODY")
+    response = request(port, "POST", path, body=b"Synthetic public text", content_type="text/plain")
+    verify_problem(response, 415, "UNSUPPORTED_MEDIA_TYPE")
+    if "application/json" not in response[1].get("Accept", ""):
+        raise ValueError("Unsupported content type lost its supported-media Accept header")
+    verify_problem(request(port, "POST", path, accept="application/xml", body=b'{"objective":"x"}',
+                           content_type="application/json"), 406, "NOT_ACCEPTABLE")
     status, _, body = request(port, "GET", "/api/learning-objective")
     if status != 200 or json.loads(body) != {"objective": configured_objective}:
         raise ValueError("Preview unexpectedly mutated configured learning state")
