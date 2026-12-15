@@ -20,6 +20,9 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      # Where messages are stored on disk. This folder sits on the kafka-data volume, so it survives
+      # "docker compose down". Without this line the data would live inside the container only.
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
       # A mistyped topic name should fail, not quietly create a new topic.
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
     volumes:
