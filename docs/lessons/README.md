@@ -9,5 +9,6 @@ Read them in order. If Java is new to you, read lesson 2 first. Each has activit
 | [3. Building and testing with Maven](03-maven-and-tests.md) | 6 |
 | [4. Branches, commits and pull requests](04-git-and-pull-requests.md) | 6 |
 | [5. Your first Kafka message](05-first-message.md) | 7 |
+| [6. Producer and consumer in Java](06-java-clients.md) | 8 |
 
 New lessons follow [the template](TEMPLATE.md).

@@ -54,6 +54,11 @@ Short meanings. Lessons explain each idea properly when you reach it.
 | Volume | Storage that Docker keeps outside a container, so data survives removing it |
 | Docker Compose | Starts containers described in a YAML file |
 | Log segment | A file on disk that holds a partition's records |
+| Callback | Code the Kafka client runs when the broker has answered a send |
+| Commit | Saving a consumer group's position in Kafka |
+| At least once / at most once | Delivery where a crash may repeat records / may lose them |
+| Shutdown hook | Code the JVM runs when the program is told to stop |
+| Advertised listener | The address a broker tells clients to use when they reconnect |
 | KRaft | Kafka's built-in way of managing its cluster |
 | Controller | The part of the cluster that keeps track of brokers, topics and leaders |
 | Replication / leader | Copies of a partition on several brokers / the copy that handles writes |
