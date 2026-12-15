@@ -13,7 +13,7 @@ if [[ ! -d "$destination" ]]; then
     archive="$download_dir/kafka.tgz"
     trap 'rm -f -- "$download_dir/kafka.tgz"; rmdir -- "$download_dir"' EXIT
     curl --fail --silent --show-error --location --retry 2 --max-time 180 \
-      https://dlcdn.apache.org/kafka/4.4.0/kafka_2.13-4.4.0.tgz -o "$archive"
+      https://archive.apache.org/dist/kafka/4.4.0/kafka_2.13-4.4.0.tgz -o "$archive"
   fi
   printf '%s  %s\n' "$checksum" "$archive" | sha512sum --check --status
   install -d -m 0755 /opt/kafka-lab

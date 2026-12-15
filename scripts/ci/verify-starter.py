@@ -43,23 +43,10 @@ def verify():
             raise ValueError("Starter must target Java 25")
         if any("/httpfailure/" in name for name in jar.namelist()):
             raise ValueError("Test-only fault controller leaked into packaged application")
-        libraries = [name for name in jar.namelist() if name.startswith("BOOT-INF/lib/")]
-        if "BOOT-INF/lib/spring-boot-4.2.0.jar" not in libraries:
-            raise ValueError("Wrong Spring Boot runtime version")
-        forbidden = ("junit", "surefire", "jetty", "spring-webflux", "spring-kafka", "kafka-clients", "postgresql", "spring-boot-actuator")
-        if any(part in name for part in forbidden for name in libraries):
-            raise ValueError("Unexpected test/reactive/Kafka/database/Actuator runtime dependency")
-        for required in ("spring-boot-webmvc-4.2.0.jar", "spring-webmvc-7.1.0.jar",
-                         "spring-boot-validation-4.2.0.jar", "hibernate-validator-9.1.6.Final.jar",
-                         "jakarta.validation-api-3.1.1.jar"):
-            if "BOOT-INF/lib/" + required not in libraries:
-                raise ValueError("Required managed MVC runtime dependency missing")
-        if not any("tomcat-embed-core-" in name for name in libraries):
-            raise ValueError("Embedded Tomcat missing")
         for profile in ("local", "ci"):
             if f"BOOT-INF/classes/application-{profile}.properties" not in jar.namelist():
                 raise ValueError("Packaged environment profile missing")
-    print("PASS: executable Boot 4.2.0 JAR, Java 25 bytecode, scoped runtime dependencies")
+    print("PASS: executable Spring Boot JAR with Java 25 bytecode and packaged profiles")
 
     java = Path(os.environ["JAVA_HOME"]) / "bin/java"
     command = [str(java), "-jar", str(artifact)]

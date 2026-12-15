@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 readonly destination='/opt/kafka-lab/apache-maven-3.10.2'
-readonly url='https://dlcdn.apache.org/maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.tar.gz'
+# Maven Central keeps every release; dlcdn.apache.org removes a version once a newer one ships.
+readonly url='https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.2/apache-maven-3.10.2-bin.tar.gz'
 readonly checksum='57d2db6b37e7582119137ade544557bba741b29e62109ef81539a2bdfd6d0e641fdd5d8edb014af1816d0510deac6fac8f347433b3a1aa36316ba85aa77b8119'
 [[ $(id -u) == 0 ]] || { echo 'Run this installer as root inside Ubuntu WSL.' >&2; exit 1; }
 [[ $# -le 1 ]] || { echo 'Usage: install-maven.sh [local-archive]' >&2; exit 64; }
