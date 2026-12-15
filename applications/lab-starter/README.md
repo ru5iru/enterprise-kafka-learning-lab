@@ -5,7 +5,7 @@ Kafka, database or login yet, and it only listens on your own machine (`127.0.0.
 
 ## Run it
 
-From the repository root, in Ubuntu WSL:
+[Set up your computer](../../docs/SETUP.md) first. From the repository root, in Ubuntu WSL:
 
 ```bash
 bash scripts/wsl/lab.sh sh mvnw -f applications/lab-starter/pom.xml clean verify

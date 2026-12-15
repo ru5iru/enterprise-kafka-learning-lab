@@ -14,8 +14,9 @@ See the [learning plan](docs/roadmap/PLAN.md) for what is built and what comes n
 
 | You want to | Go to |
 |---|---|
+| Start from the beginning | [Start here](docs/START_HERE.md), [setup](docs/SETUP.md), [glossary](docs/GLOSSARY.md) |
 | Follow the tasks | [Learning plan](docs/roadmap/PLAN.md) |
-| Read lessons | [Lessons](docs/learning-notes/README.md) |
+| Read lessons | [Lessons](docs/lessons/README.md) |
 | Run the application | [Starter app](applications/lab-starter/README.md) |
 | See the system we are building | [Target design](docs/architecture/target-architecture.md) |
 | Understand why choices were made | [Decisions](docs/architecture/decisions/) |

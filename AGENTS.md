@@ -12,7 +12,7 @@
 
 ## Lessons
 
-- Follow `docs/learning-notes/TEMPLATE.md`.
+- Follow `docs/lessons/TEMPLATE.md`.
 - Write for someone new to the subject. Define each term before using it.
 - Include activities (run a command, call the app, break something) wherever they help, with the
   expected result and why it happens.
