@@ -28,7 +28,7 @@ These objectives describe the outcomes the project should produce. The evidence 
 
 ## Existing decisions this charter respects
 
-The [master roadmap](../roadmap/ROADMAP.md) and [architecture baseline](../roadmap/ARCHITECTURE.md) already establish:
+The master roadmap and architecture baseline already establish:
 
 - A monorepo, independently built Maven Java/Spring Boot services, and simple simulated commerce behavior.
 - Apache Kafka in KRaft mode; native Java clients before Spring Kafka.
@@ -42,9 +42,9 @@ P0-001 adopts these constraints without selecting versions, changing topology, a
 
 Prefer the smallest experiment that teaches the scheduled concept. A new service or component should have a learning or architecture purpose; feature richness and service count are not measures of project success. The cost of this approach is slower visible feature delivery and continued documentation effort, in exchange for interpretable results and traceable decisions.
 
-Progress means verified outcomes with learning records, not generated files or untested diagrams. The [CSV ledger](../roadmap/Kafka_Learning_Lab_Task_Checklist.csv) remains authoritative for task status. The 15-phase, 726-task roadmap and its static Markdown checklists remain unchanged. One task is executed at a time.
+Progress means verified outcomes with learning records, not generated files or untested diagrams. The CSV ledger remains authoritative for task status. The 15-phase, 726-task roadmap and its static Markdown checklists remain unchanged. One task is executed at a time.
 
-Only synthetic development data is intended. No endpoints, trust boundaries, credentials, certificates, authentication, authorization, or encrypted channels are implemented by this document. Follow the [security baseline](../security/SECURITY_BASELINE.md): Kafka TLS/mTLS/SASL/ACL exercises are deferred to P9, Kubernetes hardening to P13, and full release security gates to P14, with hygiene and review starting now. Security integrated into the lifecycle is also the premise of [NIST's SSDF overview](https://csrc.nist.gov/Projects/ssdf); this charter does not assert SSDF compliance.
+Only synthetic development data is intended. No endpoints, trust boundaries, credentials, certificates, authentication, authorization, or encrypted channels are implemented by this document. Follow the security baseline: Kafka TLS/mTLS/SASL/ACL exercises are deferred to P9, Kubernetes hardening to P13, and full release security gates to P14, with hygiene and review starting now. Security integrated into the lifecycle is also the premise of [NIST's SSDF overview](https://csrc.nist.gov/Projects/ssdf); this charter does not assert SSDF compliance.
 
 Hardware capacity, exact compatible software versions, workload rates, latency targets, availability objectives, recovery objectives, and implementation results remain unknown. They must be established by their assigned tasks and evidence. The flexible schedule supplies no basis for inventing a completion date for the overall project.
 

@@ -5,11 +5,13 @@
 **Basis:** [P0-001 project charter](project-charter.md), objectives OBJ-01–OBJ-06.  
 **State:** Learning targets defined and self-reviewed. Proficiency has not been assessed; all hands-on experiments below are planned for their assigned roadmap tasks, not executed in P0-002.
 
+Task numbers in the first table refer to the [learning plan](../roadmap/PLAN.md). Phase numbers (P0 to P14) further down come from an earlier plan.
+
 ## Purpose and use
 
 Translate the project's outcomes into capabilities the learner should demonstrate. Each objective combines knowledge, practical skills, concepts, experiments, verification, and an observable proficiency target. Familiar commerce events provide the test context; business feature breadth does not determine mastery.
 
-The catalogue groups the existing roadmap into thirteen major learning objectives. LO identifiers are local references, not replacement task IDs or additional tasks. Phase mappings indicate where evidence will be developed; the [CSV dependencies and acceptance criteria](../roadmap/Kafka_Learning_Lab_Task_Checklist.csv) continue to govern execution. Native Java Kafka clients precede Spring Kafka, and Compose precedes Kubernetes. Assess each target after its mapped work, without advancing another task's status merely because related knowledge was discussed.
+The catalogue groups the existing roadmap into thirteen major learning objectives. LO identifiers are local references, not replacement task IDs or additional tasks. Phase mappings indicate where evidence will be developed; the CSV dependencies and acceptance criteria continue to govern execution. Native Java Kafka clients precede Spring Kafka, and Compose precedes Kubernetes. Assess each target after its mapped work, without advancing another task's status merely because related knowledge was discussed.
 
 ## Proficiency and assessment rubric
 
@@ -25,21 +27,21 @@ Consulting documentation is allowed at every level. A reviewer or documented sel
 
 ## Alignment with project objectives
 
-| Learning objective | Capability | Charter alignment | Roadmap evidence location | Target |
+| Learning objective | Capability | Charter alignment | Plan tasks | Target |
 |---|---|---|---|---|
-| LO-01 | Build and reproduce a testable Java lab | OBJ-01, OBJ-02 | P1–P2 | L2 |
-| LO-02 | Explain and operate native and Spring Kafka message flows | OBJ-01, OBJ-03 | P3 | L3 |
-| LO-03 | Design and test independent event-driven services | OBJ-02, OBJ-03 | P4 | L2 |
-| LO-04 | Diagnose Kafka storage, replication, and KRaft behavior | OBJ-01, OBJ-05 | P5 | L3 |
-| LO-05 | Reason about delivery, retries, and processing correctness | OBJ-03, OBJ-05 | P6 | L3 |
-| LO-06 | Evolve event contracts safely | OBJ-03 | P7 | L2 |
-| LO-07 | Demonstrate persistence and distributed consistency patterns | OBJ-03 | P8 | L3 |
-| LO-08 | Configure and diagnose layered security | OBJ-04 | P0 security design; P9 | L3 |
-| LO-09 | Explain system behavior through telemetry | OBJ-05 | P10 | L3 |
-| LO-10 | Model and measure workload and capacity | OBJ-06 | P0 workload tasks; P11 | L3 |
-| LO-11 | Diagnose failures and demonstrate recovery | OBJ-05 | P12 | L3 |
-| LO-12 | Operate the lab on Kubernetes with explicit state and security | OBJ-02, OBJ-04, OBJ-05 | P13, following Compose work | L3 |
-| LO-13 | Produce reviewable engineering and SSDLC evidence | OBJ-02, OBJ-04 | P0–P1; reinforced throughout; P14 | L3 |
+| LO-01 | Build and reproduce a testable Java lab | OBJ-01, OBJ-02 | Tasks 1–6 | L2 |
+| LO-02 | Explain and operate native and Spring Kafka message flows | OBJ-01, OBJ-03 | Tasks 7–10 | L3 |
+| LO-03 | Design and test independent event-driven services | OBJ-02, OBJ-03 | Task 12 | L2 |
+| LO-04 | Diagnose Kafka storage, replication, and KRaft behavior | OBJ-01, OBJ-05 | Task 13 | L3 |
+| LO-05 | Reason about delivery, retries, and processing correctness | OBJ-03, OBJ-05 | Tasks 14–16 | L3 |
+| LO-06 | Evolve event contracts safely | OBJ-03 | Tasks 12, 17 | L2 |
+| LO-07 | Demonstrate persistence and distributed consistency patterns | OBJ-03 | Tasks 18–19 | L3 |
+| LO-08 | Configure and diagnose layered security | OBJ-04 | Tasks 20–21 | L3 |
+| LO-09 | Explain system behavior through telemetry | OBJ-05 | Task 22 | L3 |
+| LO-10 | Model and measure workload and capacity | OBJ-06 | Task 23 | L3 |
+| LO-11 | Diagnose failures and demonstrate recovery | OBJ-05 | Task 24 | L3 |
+| LO-12 | Operate the lab on Kubernetes with explicit state and security | OBJ-02, OBJ-04, OBJ-05 | Task 25 | L3 |
+| LO-13 | Produce reviewable engineering and SSDLC evidence | OBJ-02, OBJ-04 | Task 26 | L3 |
 
 ## Detailed objectives
 
@@ -110,7 +112,7 @@ Consulting documentation is allowed at every level. A reviewer or documented sel
 
 - **Knowledge:** Distinguish TLS transport protection, mTLS certificate authentication, SASL authentication, Kafka ACL authorization, and application authorization; explain certificate trust, expiry, and least privilege.
 - **Practical skills:** Follow the scheduled trust-boundary/threat-model work, configure lab identities and trust, apply a minimal permission matrix, and exercise certificate/credential lifecycle procedures with synthetic data and disposable lab credentials.
-- **Concepts:** Assets and trust boundaries, STRIDE, identity versus permission, PKI, secret hygiene, rotation, and auditable denial. Use the project's [security baseline](../security/SECURITY_BASELINE.md) for progression and restrictions.
+- **Concepts:** Assets and trust boundaries, STRIDE, identity versus permission, PKI, secret hygiene, rotation, and auditable denial. Use the project's security baseline for progression and restrictions.
 - **Planned experiments:** Demonstrate one permitted operation per intended identity and a denied operation outside its permissions; test untrusted/expired certificates, invalid credentials, and scheduled rotation behavior in the isolated lab. Do not disable verification to turn a denial into a success.
 - **Learning verification:** Map each observed success/denial to the expected transport, authentication, or authorization layer using sanitized evidence; demonstrate the approved correction/retest without granting broad privileges. Keep keys, tokens, and sensitive certificate material out of the repository and logs.
 - **Expected proficiency:** L3 after P9, with design foundations from P0. Runtime controls remain unimplemented until their assigned tasks; studying them is not a security assessment of a deployed system.
@@ -170,6 +172,6 @@ The plan prioritizes explainable behavior over a vocabulary checklist and uses L
 
 ## Review and references
 
-The [P0-002 learning note](../learning-notes/P0/P0-002.md) records decisions and lessons; the [review evidence](../testing/evidence/P0-002-review.md) records actual checks. P0-001's completed [learning record](../learning-notes/P0/P0-001.md) and charter remain unchanged. The objectives follow the [master roadmap](../roadmap/ROADMAP.md), its linked phase descriptions, the [architecture baseline](../roadmap/ARCHITECTURE.md), and the [SSDLC handbook](../roadmap/SSDLC_AND_VERIFICATION.md).
+The [P0-002 learning note](../learning-notes/P0/P0-002.md) records decisions and lessons; the [review evidence](../testing/evidence/P0-002-review.md) records actual checks. P0-001's completed [learning record](../learning-notes/P0/P0-001.md) and charter remain unchanged. The objectives follow the master roadmap, its linked phase descriptions, the architecture baseline, and the SSDLC handbook.
 
 Official pages linked above were consulted on 2026-11-23 for concepts. Their moving documentation versions are not software selections for this lab; compatibility and exact version choices remain assigned to later tasks. Individual experiments require renewed version-specific review when executed.

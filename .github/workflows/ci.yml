@@ -68,18 +68,12 @@ jobs:
           set -euo pipefail
           sudo bash scripts/wsl/install-maven.sh
           bash scripts/wsl/lab.sh mvn --version
-      - name: Verify tooling and tests
+      - name: Build and test
         shell: bash
-        run: bash scripts/wsl/lab.sh mvn clean verify
-      - name: Verify discovered test reports
+        run: bash scripts/wsl/lab.sh sh mvnw clean verify
+      - name: Check the packaged application
         shell: bash
-        run: python3 scripts/ci/verify-test-reports.py
-      - name: Verify independent Spring Boot starter
-        shell: bash
-        run: |
-          set -euo pipefail
-          bash scripts/wsl/lab.sh sh mvnw -f applications/lab-starter/pom.xml clean verify
-          bash scripts/wsl/lab.sh python3 scripts/ci/verify-starter.py
+        run: bash scripts/wsl/lab.sh python3 scripts/ci/verify-starter.py
       # Runs the commands used in the lessons, so their expected output comes from a real run.
       - name: Walk through the starter app
         shell: bash
@@ -99,7 +93,6 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/ci/prepare-test-artifacts.py
-          python3 scripts/ci/prepare-test-artifacts.py applications/lab-starter/target
       - name: Report CI failure
         timeout-minutes: 1
         if: ${{ failure() }}
@@ -108,15 +101,14 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          mkdir -p tools/build-verification/target/ci-reports
+          mkdir -p applications/lab-starter/target/ci-reports
           {
             printf '# Lab CI failed\n\nRun: %s\n\n' "$RUN_URL"
             printf 'Revision: `%s`\n\n' "$GITHUB_SHA"
             printf 'Inspect the first failed step and sanitized test reports.\n'
-            printf 'Reproduce in Ubuntu WSL: `bash scripts/wsl/lab.sh mvn clean verify`.\n'
-            printf 'Starter: `bash scripts/wsl/lab.sh sh mvnw -f applications/lab-starter/pom.xml clean verify` then `bash scripts/wsl/lab.sh python3 scripts/ci/verify-starter.py`.\n'
+            printf 'Reproduce in Ubuntu WSL: `bash scripts/wsl/lab.sh sh mvnw clean verify`.\n'
             printf 'A setup failure may have no test reports. Never publish credentials or raw payloads.\n'
-          } | tee -a "$GITHUB_STEP_SUMMARY" tools/build-verification/target/ci-reports/failure-summary.md
+          } | tee -a "$GITHUB_STEP_SUMMARY" applications/lab-starter/target/ci-reports/failure-summary.md
           echo '::error title=Lab CI failed::Inspect the first failed step and sanitized test artifacts.'
       - name: Publish test reports
         if: ${{ always() && steps.checkout.outcome == 'success' }}
@@ -124,9 +116,8 @@ jobs:
         with:
           name: lab-test-reports-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            tools/build-verification/target/ci-reports/*.xml
-            tools/build-verification/target/ci-reports/failure-summary.md
             applications/lab-starter/target/ci-reports/*.xml
+            applications/lab-starter/target/ci-reports/failure-summary.md
           retention-days: 7
           if-no-files-found: warn
           include-hidden-files: false

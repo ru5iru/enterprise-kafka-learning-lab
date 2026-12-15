@@ -36,6 +36,6 @@ No Windows Maven or global alternatives were changed. Rollback means retire only
 
 ## Docker engine — P1-018
 
-Ubuntu-packaged Docker 29.1.3 and its exact containerd/runc package pins are installed in WSL; see [ADR-0012](../architecture/decisions/0012-wsl-container-runtime.md). This is not upstream Docker CE or Docker Desktop. [install-docker.sh](../../scripts/wsl/install-docker.sh) uses a private signed apt index to avoid an unrelated long-running apt update, then normal dpkg locks. Do not kill that process or delete locks.
+Ubuntu-packaged Docker 29.1.3 and its exact containerd/runc package pins are installed in WSL; see ADR-0012. This is not upstream Docker CE or Docker Desktop. [install-docker.sh](../../scripts/wsl/install-docker.sh) uses a private signed apt index to avoid an unrelated long-running apt update, then normal dpkg locks. Do not kill that process or delete locks.
 
 Use `wsl -d Ubuntu -u root --exec /usr/bin/docker version` for an explicit administrative check. The rootful daemon is systemd-managed on the normal Unix socket; no user/group membership or world-writable socket workaround was added. Images/volumes stay in WSL. Compose/container execution are the next tasks, and ordinary unprivileged Docker access is not claimed. To roll back, first assess daemon users/data, then stop/disable the service in a reviewed change; never purge Docker state as routine cleanup.
