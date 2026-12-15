@@ -2,4 +2,8 @@
 
 Read them in order. Each has activities to do, not only text.
 
-Lessons appear here as tasks are completed. New ones follow [the template](TEMPLATE.md).
+| Lesson | Plan task |
+|---|---|
+| [1. How the Spring Boot app works](01-spring-app.md) | 5 |
+
+New lessons follow [the template](TEMPLATE.md).

@@ -13,6 +13,10 @@ Short meanings. Lessons explain each idea properly when you reach it.
 | Spring Boot | A framework that creates and connects the parts of a Java application |
 | Bean | An object that Spring creates and manages |
 | Dependency injection | Giving an object what it needs from outside, instead of it creating that itself |
+| Component scanning | Spring searching your packages for classes it should create |
+| Port | A numbered door on a computer where one program waits for connections |
+| Interface | A description of what an object can do, without saying how |
+| Record | A short Java class that only holds values |
 | Configuration property | A setting read from a file, the environment or the command line |
 | Profile | A named set of settings, such as `local` or `ci` |
 | HTTP | The protocol browsers and programs use to send requests and get answers |
