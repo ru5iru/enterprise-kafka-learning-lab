@@ -1,15 +1,17 @@
-# Requirements work products
+# Requirements
 
-P0 produced the following reviewed planning artifacts. Numerical requirements are provisional objectives/assumptions, not measurements. The [P0 evidence index](../testing/evidence/P0-phase-review.md) links all 45 task records; the [CSV](../roadmap/Kafka_Learning_Lab_Task_Checklist.csv) is authoritative for completion.
+Background about the online shop being simulated and the targets for it. The numbers are
+assumptions, not measurements. You do not need to read these first; lessons link to them when they
+matter.
 
 | Topic | Documents |
 |---|---|
-| Mission and learning | [Charter](project-charter.md), [learning objectives](learning-objectives.md) |
-| Scope and simulation | [Boundaries](scope-boundaries.md), [technology inventory](technology-inventory.md), [exclusions](out-of-scope-functionality.md), [commerce simulation](e-commerce-simulation.md), [logical components](logical-components.md) |
-| Functional/system qualities | [Functional](functional-requirements.md), [performance](performance-requirements.md), [availability](availability-requirements.md), [scalability](scalability-requirements.md), [security](security-requirements.md), [observability](observability-requirements.md), [maintainability](maintainability-requirements.md) |
-| Deployment/recovery/acceptance | [Deployment](deployment-requirements.md), [recovery](backup-recovery-requirements.md), [acceptance](acceptance-criteria.md) |
-| Workload inputs | [User scenario](user-scenario.md), [active users](concurrent-users.md), [events per user](events-per-user.md), [baseline rate](baseline-event-rate.md), [peak multiplier](peak-multiplier.md), [payload size](payload-size.md), [retention](event-retention.md) |
-| Objectives | [Latency](latency-objectives.md), [availability](availability-objectives.md) |
-| Boundaries and communication | [Service boundaries](microservice-boundaries.md), [communication matrix](communication-matrix.md), [sync/async](sync-async-messaging.md), [Kafka infrastructure](kafka-infrastructure.md), [deployment models](deployment-models.md) |
+| Goals | [Charter](project-charter.md), [learning objectives](learning-objectives.md) |
+| Scope | [Boundaries](scope-boundaries.md), [technologies](technology-inventory.md), [left out](out-of-scope-functionality.md), [shop simulation](e-commerce-simulation.md), [components](logical-components.md) |
+| Qualities | [Functional](functional-requirements.md), [performance](performance-requirements.md), [availability](availability-requirements.md), [scalability](scalability-requirements.md), [security](security-requirements.md), [observability](observability-requirements.md), [maintainability](maintainability-requirements.md) |
+| Operating it | [Deployment](deployment-requirements.md), [recovery](backup-recovery-requirements.md), [acceptance](acceptance-criteria.md) |
+| Expected load | [Users](user-scenario.md), [active users](concurrent-users.md), [events per user](events-per-user.md), [normal rate](baseline-event-rate.md), [peak](peak-multiplier.md), [message size](payload-size.md), [retention](event-retention.md) |
+| Targets | [Latency](latency-objectives.md), [availability](availability-objectives.md) |
+| Services and messaging | [Boundaries](microservice-boundaries.md), [who talks to whom](communication-matrix.md), [waiting or not](sync-async-messaging.md), [Kafka setup](kafka-infrastructure.md), [deployment options](deployment-models.md) |
 
-Keep each concern's source here and link it from learning notes/ADRs instead of copying changing assumptions. Revisit goals with measured evidence at the owning implementation/experiment task. Return to [documentation index](../README.md).
+Phase numbers inside these pages (P0 to P14) come from an earlier plan.

@@ -30,4 +30,4 @@ def prepare(target):
 
 
 if __name__ == "__main__":
-    prepare(Path(sys.argv[1] if len(sys.argv) == 2 else "tools/build-verification/target"))
+    prepare(Path(sys.argv[1] if len(sys.argv) == 2 else "applications/lab-starter/target"))

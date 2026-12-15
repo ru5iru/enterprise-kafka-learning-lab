@@ -9,15 +9,13 @@
   <packaging>pom</packaging>
   <name>Kafka Learning Lab build conventions</name>
   <modules>
-    <module>tools/build-verification</module>
+    <module>applications/lab-starter</module>
   </modules>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <maven.compiler.release>25</maven.compiler.release>
     <spring-boot.version>4.2.0</spring-boot.version>
-    <probe.expectedJava>25</probe.expectedJava>
-    <probe.expectedMajor>69</probe.expectedMajor>
   </properties>
   <dependencyManagement>
     <dependencies>
@@ -85,22 +83,6 @@
           <configuration>
             <failIfNoTests>true</failIfNoTests>
             <includes><include>**/*Test.java</include></includes>
-            <systemPropertyVariables>
-              <probe.expectedJava>${probe.expectedJava}</probe.expectedJava>
-            </systemPropertyVariables>
-          </configuration>
-        </plugin>
-        <plugin>
-          <groupId>org.apache.maven.plugins</groupId>
-          <artifactId>maven-failsafe-plugin</artifactId>
-          <version>3.6.1</version>
-          <configuration>
-            <failIfNoTests>true</failIfNoTests>
-            <includes><include>**/*IT.java</include></includes>
-            <systemPropertyVariables>
-              <probe.artifact>${project.build.directory}/${project.build.finalName}.jar</probe.artifact>
-              <probe.expectedMajor>${probe.expectedMajor}</probe.expectedMajor>
-            </systemPropertyVariables>
           </configuration>
         </plugin>
       </plugins>
