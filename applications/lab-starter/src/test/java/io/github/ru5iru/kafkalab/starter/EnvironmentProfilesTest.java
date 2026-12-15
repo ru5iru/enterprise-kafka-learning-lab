@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import io.github.ru5iru.kafkalab.starter.learning.LearningGuide;
+import io.github.ru5iru.kafkalab.starter.learning.LearningObjectiveSource;
 import io.github.ru5iru.kafkalab.starter.learning.StarterProperties;
 
 import org.junit.jupiter.api.Test;
@@ -79,7 +79,7 @@ class EnvironmentProfilesTest {
                     "kafka-lab-starter",
                     context.getEnvironment().getProperty("spring.application.name"));
             assertEquals(objective, context.getBean(StarterProperties.class).learningObjective());
-            assertEquals(objective, context.getBean(LearningGuide.class).objective());
+            assertEquals(objective, context.getBean(LearningObjectiveSource.class).objective());
         }
     }
 }
