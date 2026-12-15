@@ -59,6 +59,10 @@ Short meanings. Lessons explain each idea properly when you reach it.
 | At least once / at most once | Delivery where a crash may repeat records / may lose them |
 | Shutdown hook | Code the JVM runs when the program is told to stop |
 | Advertised listener | The address a broker tells clients to use when they reconnect |
+| Key | An optional label on a record; the same key always goes to the same partition (while the partition count stays the same) |
+| Rebalance | The group dividing its partitions again after a consumer joins or leaves |
+| Group coordinator | The broker that manages a consumer group's members |
+| Skew | Work spread unevenly, for example because few keys are used |
 | KRaft | Kafka's built-in way of managing its cluster |
 | Controller | The part of the cluster that keeps track of brokers, topics and leaders |
 | Replication / leader | Copies of a partition on several brokers / the copy that handles writes |

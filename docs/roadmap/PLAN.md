@@ -25,7 +25,7 @@ question you should be able to answer without looking.
 |---|---|---|---|---|---|
 | 7 | First message | Broker in Docker Compose, a topic, console producer and consumer | What happens to a message after I send it? | ✅ | |
 | 8 | Producer and consumer in Java | Plain Kafka clients with error handling and clean shutdown | When is a message really sent, and really processed? | ✅ | |
-| 9 | Partitions, keys and groups | Experiments with several consumers | Why did this consumer get this message? | | |
+| 9 | Partitions, keys and groups | Experiments with several consumers | Why did this consumer get this message? | ✅ | |
 | 10 | Spring Kafka | The same flow in Spring, tested against a real broker | What does Spring do that I did by hand? | | |
 
 ## Stage 3: an event-driven system
