@@ -10,6 +10,7 @@
   <name>Kafka Learning Lab build conventions</name>
   <modules>
     <module>applications/lab-starter</module>
+    <module>applications/kafka-clients</module>
   </modules>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

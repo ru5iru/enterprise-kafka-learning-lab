@@ -65,13 +65,14 @@ Boot's list in the root `pom.xml`, so you do not choose each one.
 **Do:**
 
 ```bash
-bash scripts/wsl/lab.sh sh mvnw test -Dtest=LearningObjectiveControllerTest
+bash scripts/wsl/lab.sh sh mvnw test -pl applications/lab-starter -Dtest=LearningObjectiveControllerTest
 ```
 
 **Expect** `Tests run: 13, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`.
 
 **Why:** some test methods run once per input value, so one class gives 13 runs. Running only what
-you are working on is faster.
+you are working on is faster. `-pl` (project list) limits the command to one module; the repository
+has more than one, and a `-Dtest` filter that matches nothing in another module makes it fail.
 
 ### Activity 4: break the layout
 
