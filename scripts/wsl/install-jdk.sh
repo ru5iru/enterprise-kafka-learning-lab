@@ -14,7 +14,7 @@ readonly checksum='3d40d69461200594380ac84c17be6224539022028730cffe043ac70c41ffd
 if [[ ! -d "$destination" ]]; then
   download_dir=$(mktemp -d /tmp/kafka-lab-jdk.XXXXXXXX)
   trap 'rm -f -- "$download_dir/jdk.tar.gz"; rmdir -- "$download_dir"' EXIT
-  curl --fail --silent --show-error --location --retry 2 --max-time 180 "$url" -o "$download_dir/jdk.tar.gz"
+  curl --fail --silent --show-error --location --retry 5 --retry-delay 15 --max-time 180 "$url" -o "$download_dir/jdk.tar.gz"
   printf '%s  %s\n' "$checksum" "$download_dir/jdk.tar.gz" | sha256sum --check --status
   install -d -m 0755 /opt/kafka-lab
   tar --extract --gzip --file "$download_dir/jdk.tar.gz" --directory /opt/kafka-lab --no-same-owner

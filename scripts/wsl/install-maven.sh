@@ -14,7 +14,7 @@ if [[ ! -d "$destination" ]]; then
     download_dir=$(mktemp -d /tmp/kafka-lab-maven.XXXXXXXX)
     archive="$download_dir/maven.tar.gz"
     trap 'rm -f -- "$download_dir/maven.tar.gz"; rmdir -- "$download_dir"' EXIT
-    curl --fail --silent --show-error --location --retry 2 --max-time 180 "$url" -o "$archive"
+    curl --fail --silent --show-error --location --retry 5 --retry-delay 15 --max-time 180 "$url" -o "$archive"
   fi
   printf '%s  %s\n' "$checksum" "$archive" | sha512sum --check --status
   install -d -m 0755 /opt/kafka-lab
