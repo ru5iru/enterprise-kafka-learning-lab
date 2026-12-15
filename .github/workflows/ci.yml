@@ -87,6 +87,9 @@ jobs:
           bash scripts/lab/try-app.sh
           printf '\n### Application log\n'
           cat "$log"
+      - name: Check the lesson experiments
+        shell: bash
+        run: bash scripts/wsl/lab.sh bash scripts/lab/check-spring-lesson.sh
       - name: Prepare sanitized test artifacts
         if: ${{ always() && steps.checkout.outcome == 'success' }}
         shell: bash
