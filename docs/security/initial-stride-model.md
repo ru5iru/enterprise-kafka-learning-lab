@@ -34,7 +34,3 @@ flowchart LR
 ## Findings and follow-ups
 
 All six findings remain open planning risks. Secret/data hygiene and isolation apply immediately; the named developer/operator roles own future verification, not invented personal assignees. Prioritize identity/privilege/exposure and unsafe resource behavior before expanding a running environment. Record denied and allowed operations at the intended layer, remediation/retest, and remaining limitations. Reassess when a component/version, listener, trust relationship, persistence/replay policy or deployment model changes. No scanner, penetration test, negative connection test or abuse experiment ran in P0; document review and tracker checks are the actual evidence.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-036.md) and [document review](../testing/evidence/P0-036-review.md).

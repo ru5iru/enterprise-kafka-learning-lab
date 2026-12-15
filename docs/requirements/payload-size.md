@@ -12,7 +12,3 @@ At 50 produced records/s, modeled event-value ingress is 51,200 bytes/s; at 200 
 A later generator should measure the encoded bytes of real synthetic values rather than pad logs with sensitive data or assume one byte per character. Validate near-boundary values, reject over-cap values at the intended layer, and account for schema/CDC envelopes. Compression ratios must be measured for the actual synthetic distribution; assume no compression benefit for planning calculations.
 
 The cap/average are chosen hypotheses, not observed message distributions. P7 and P11 must record actual serialized sizes and justify any revised model before making capacity claims.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-024.md) and [document review](../testing/evidence/P0-024-review.md).

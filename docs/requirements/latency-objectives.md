@@ -16,7 +16,3 @@ Both-outcome observation is a measurement over correlated events, not an added s
 Measure after five-minute warm-up across the modeled 30-minute baseline and ten-minute peak windows. Record sample counts, histogram/percentile method, missed/failed/timed-out operations, errors, lag and environment. A single observed outlier is not itself a calculated p99; the numerical boundary fixture only checks threshold comparisons. Do not exclude failed/missing outcomes from the report or manufacture a finite completion time for them.
 
 These targets are chosen lab hypotheses, not measured results, customer SLAs or proof that current hardware can meet them. P11 must measure feasibility and record justified changes before claiming acceptance. Existing ordering, correctness and security obligations remain applicable; performance does not justify weakening them.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-026.md) and [document review](../testing/evidence/P0-026-review.md).

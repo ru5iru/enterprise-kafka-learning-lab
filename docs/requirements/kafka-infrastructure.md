@@ -19,7 +19,3 @@
 The existing target diagram is retained. Precise broker/controller co-location, static/dynamic quorum provisioning, log paths, ports, replica/minimum-ISR settings, images and hardware are not configured in P0. Kafka documentation notes that combined roles simplify development but reduce controller isolation; critical deployment assumptions must not be copied from a small combined lab.
 
 Three-copy storage in P0-025 is a sensitivity estimate, not a deployment or unconditional durability guarantee. Multiple local processes still share host failure risk. Capture actual topology and version-specific behavior when P3/P5 executes; no broker or infrastructure file is created now.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-033.md) and [document review](../testing/evidence/P0-033-review.md).

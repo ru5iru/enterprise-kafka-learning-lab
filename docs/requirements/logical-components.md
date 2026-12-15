@@ -26,7 +26,3 @@
 ADR-0001 governs parallel Payment/Inventory subscriptions. A producer/consumer can coexist in one application; neither capability mandates a new deployment. Notification does not acquire another service's database. An observability backend or registry is supporting infrastructure, not a business domain. Event contracts may be versioned centrally without sharing mutable business implementation libraries.
 
 This inventory elaborates the existing architecture, not a new topology choice. No process, table, broker, topic, identity, or deployment is created. P0-008 defines the target composition; sizing, exact products, schema details, and runtime verification remain deferred.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-007.md) and [document review](../testing/evidence/P0-007-review.md).

@@ -1,0 +1,4 @@
+retry: no answer on attempt 1
+retry: no answer on attempt 2
+sent on attempt 3
+bad input, retrying would not help

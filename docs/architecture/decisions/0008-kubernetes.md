@@ -23,7 +23,3 @@ At P13 select mutually supported Kubernetes/operator/Kafka/Helm/storage versions
 ## Validation and review
 
 Future evidence includes deployment state, independent rollout, broker restart with retained data/identity, useful synthetic operations, forbidden access and recovery observations. No cluster or runtime policy exists in P0. Revisit on support changes or measured platform constraints.
-
-## Evidence
-
-See [task learning record](../../learning-notes/P0/P0-043.md) and [document review](../../testing/evidence/P0-043-review.md).

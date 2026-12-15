@@ -12,7 +12,3 @@ Payment and Inventory each process 50/3 OrderCreated deliveries/s; Notification 
 The baseline excludes replication, retry/replay/DLT/CDC overhead and telemetry. P0-024/P0-025 add byte and retention assumptions. Round only presentation values; preserve fractions in calculations. A zero-active-actor input produces zero modeled load; a zero action interval is invalid and must never be treated as zero traffic.
 
 Future acceptance requires sustaining the declared arrival rate while accounting for acknowledged/completed/failed work, latency and backlog. A producer hitting 50 sends/s with a growing consumer backlog does not demonstrate the model is sustainably supported.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-022.md) and [document review](../testing/evidence/P0-022-review.md).

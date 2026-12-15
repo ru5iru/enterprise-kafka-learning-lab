@@ -37,7 +37,3 @@ P0 produces planning artifacts: objectives, scope, requirements, workload assump
 For a proposed scope change, record the motivation, charter/LO mapping, affected tasks/dependencies, alternatives, safety/resource implications, verification plan, and whether an ADR is needed. Preserve the original roadmap; propose a dated amendment and obtain direction for material changes. This task does not grant approval to rewrite task IDs or add technologies opportunistically. The trade-off is limited commercial realism in exchange for controlled experiments and traceable decisions.
 
 Technology inventory, detailed exclusions, and simulation behavior follow in P0-004-P0-006. Functional/non-functional requirements and numeric targets follow their assigned P0 tasks. No new architecture/security selection is made here.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-003.md) and [document review](../testing/evidence/P0-003-review.md).

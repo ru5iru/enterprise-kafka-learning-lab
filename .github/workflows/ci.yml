@@ -11,6 +11,7 @@ on:
       - 'mvnw.cmd'
       - 'applications/**'
       - 'tools/**'
+      - 'exercises/**'
       - 'scripts/**'
   pull_request:
 permissions:
@@ -90,6 +91,9 @@ jobs:
       - name: Check the lesson experiments
         shell: bash
         run: bash scripts/wsl/lab.sh bash scripts/lab/check-spring-lesson.sh
+      - name: Check the Java, Maven and test activities
+        shell: bash
+        run: bash scripts/wsl/lab.sh bash scripts/lab/check-build-lessons.sh
       - name: Prepare sanitized test artifacts
         if: ${{ always() && steps.checkout.outcome == 'success' }}
         shell: bash

@@ -20,7 +20,3 @@
 Approximately 100,000 users remains a population hypothesis. P0-020-P0-025 define concurrency, frequency, events, rates, payload, retention and peaks; P0-026 defines numerical latency objectives. P11 supplies measured feasibility. This task specifies evidence requirements, not a hidden numeric SLO or hardware purchase.
 
 Baseline, peak, and recovery measurements must separate producer acknowledgement from consumer/business completion. If the completion rate is lower than arrival rate and lag keeps growing, the test has not demonstrated sustainable capacity. Include failed/timed-out observations in results rather than dropping them from the latency report. No benchmark or runtime test was executed in P0.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-010.md) and [document review](../testing/evidence/P0-010-review.md).

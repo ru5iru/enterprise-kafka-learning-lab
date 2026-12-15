@@ -15,7 +15,3 @@ Model **24 hours** of time-based retention for normal OrderCreated, PaymentCompl
 The three-copy calculation illustrates advanced replication cost; the single-broker P3 lab cannot supply three independent replicas. These are decimal byte counts, not provisioned disk sizes. Exclusions include keys/headers/framing, indexes, segment granularity, logs, internal topics, schemas/CDC envelopes, DLT/retry traffic, PostgreSQL, backups, temporary replication/recovery headroom and filesystem overhead. No compression benefit is assumed.
 
 DLT/retry/internal topic retention and sensitive evidence retention require separate task-level policies. A consumer interruption beyond this replay horizon cannot be promised complete recovery from the live log. Retention, replication and backup are distinct; P12 restore drills must validate the selected recovery path. Hardware sizing remains unverified.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-025.md) and [document review](../testing/evidence/P0-025-review.md).

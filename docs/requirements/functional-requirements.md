@@ -22,7 +22,3 @@
 These requirements describe the planned end-state, introduced progressively. P3's one-flow lab need not implement four services or every later control. The exact API contract, schemas, key strategy, error representation, commit/retry configuration and business-rejection events require implementation-task decisions. P0-018 will consolidate measurable acceptance, and workload/latency tasks add numerical assumptions.
 
 Requirements remain synthetic and aligned with the scope exclusions: no live payment gateway, personal data, storefront, shared business database, or external notification provider. An accepted request is not final completion. A transient implementation cannot claim P8 durability, and a permitted local operation cannot claim P9 authorization before those controls exist.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-009.md) and [document review](../testing/evidence/P0-009-review.md).

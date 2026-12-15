@@ -32,7 +32,3 @@ Transport protection, identity and permission are distinct; do not weaken certif
 ## Validation and review
 
 Every STRIDE finding stays open until its implementation test, correction/retest and residual-risk review exist. Reassess on new components, exposure, identity, version or replay/persistence changes. P0 contains documentary review, not scans, penetration tests or a compliant deployed system.
-
-## Evidence
-
-See [task learning record](../../learning-notes/P0/P0-044.md) and [document review](../../testing/evidence/P0-044-review.md).

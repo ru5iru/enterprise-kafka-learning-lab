@@ -14,7 +14,3 @@ Also report stage-specific availability/progress, especially when Payment is una
 A time-based illustration for 30 days is 2,592,000 seconds x 0.001 = 2,592 seconds, or **43.2 minutes** unavailable. This time budget is not interchangeable with the request-based error fraction under nonuniform traffic. To report a time indicator, define the probe cadence, success deadline and interval classification and retain coverage evidence.
 
 Declare maintenance/fault exclusions before a run and report gross plus adjusted indicators if any exclusions are used. Single-broker and intentionally stopped local experiments are expected to expose availability limits. Short-window results do not prove 30-day attainment. P12 validates failures/recovery and P10 supplies observations; no continuous monitoring or availability measurement occurred in P0.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-027.md) and [document review](../testing/evidence/P0-027-review.md).

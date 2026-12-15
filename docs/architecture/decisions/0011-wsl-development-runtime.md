@@ -31,4 +31,4 @@ No application is runnable yet, no Kafka server is started during P1 tool setup,
 
 - [Microsoft: filesystem location and Linux performance](https://learn.microsoft.com/en-us/windows/wsl/filesystems).
 - [Oracle Java downloads](https://www.oracle.com/java/technologies/downloads/) and [No-Fee Terms](https://www.oracle.com/downloads/licenses/no-fee-license.html).
-- [Java baseline](0004-java-spring-versions.md), [P1-013 learning](../../learning-notes/P1/P1-013.md).
+- [Java baseline](0004-java-spring-versions.md), P1-013 learning.

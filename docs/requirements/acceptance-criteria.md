@@ -27,7 +27,3 @@ All runtime criteria below are **not run**. Their planning definition is complet
 Record expected and observed behavior, environment/version/configuration, sample size/duration, failure counts, limits, and evidence path for each executed criterion. A missing gate or unspecified threshold is not a pass. A learning experiment can expose an unmet target and teach a lesson without demonstrating the target.
 
 P0-019-P0-025 define population, concurrency, event frequency/rate, peak, payload and retention. P0-026/P0-027 define latency and availability objectives. Those tasks supply numerical parameters referenced above; this task does not preempt their decisions or invent test outcomes. Requirements are the previously published FR/PERF/AV/SC/SEC/OBS/MAIN/DEP/DR identifiers; review them with the corresponding task artifacts and preserve scope exclusions.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-018.md) and [document review](../testing/evidence/P0-018-review.md).

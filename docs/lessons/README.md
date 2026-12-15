@@ -1,9 +1,12 @@
 # Lessons
 
-Read them in order. Each has activities to do, not only text.
+Read them in order. If Java is new to you, read lesson 2 first. Each has activities to do, not only text.
 
 | Lesson | Plan task |
 |---|---|
 | [1. How the Spring Boot app works](01-spring-app.md) | 5 |
+| [2. The Java you need for Kafka](02-java-for-kafka.md) | 6 |
+| [3. Building and testing with Maven](03-maven-and-tests.md) | 6 |
+| [4. Branches, commits and pull requests](04-git-and-pull-requests.md) | 6 |
 
 New lessons follow [the template](TEMPLATE.md).

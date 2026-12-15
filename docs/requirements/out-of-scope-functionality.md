@@ -32,7 +32,3 @@ Simulated payment/inventory failure, duplicate/reordered event observations, ret
 The lab cannot demonstrate commercial compliance or end-to-end behavior of external providers. Its experiments can still explain messaging and consistency limits under controlled synthetic effects. Review an extension against scope admission gates, learning value, affected task dependencies, security/cost, alternatives, and verification before changing the baseline. Preserve task IDs and historical roadmap files.
 
 P0-006 defines the minimal simulation next; this exclusion list supplies its outer boundary rather than implementing business rules.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-005.md) and [document review](../testing/evidence/P0-005-review.md).

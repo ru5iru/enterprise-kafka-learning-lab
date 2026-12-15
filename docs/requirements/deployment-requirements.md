@@ -21,7 +21,3 @@
 P0 defines plans only. P1 establishes tools, P2-P3 starts local workloads, P5 expands Kafka topology, and P13 studies Kubernetes. No cloud provider, public hostname, operator product, image tag, volume path or manifest is selected here. The lab is not a production hosting commitment.
 
 A passing start command cannot prove durable recovery or network protection. Exact configuration and support compatibility must be checked when implemented. Document reduced-resource experiments honestly; do not create public insecure endpoints to simplify client access.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-016.md) and [document review](../testing/evidence/P0-016-review.md).

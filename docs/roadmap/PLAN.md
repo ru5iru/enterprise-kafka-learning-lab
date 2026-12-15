@@ -17,7 +17,7 @@ question you should be able to answer without looking.
 | 3 | Clean up the repository | One plan, one tracker, fewer process files | One place says what is next | ✅ | |
 | 4 | Start-here page | Overview, glossary, setup guide, lesson template | You can set up the lab from the guide | ✅ | |
 | 5 | Lesson: the Spring app | How requests, settings, validation and errors work | You can explain how Spring connects objects | ✅ | |
-| 6 | Lessons: foundations | Java, Maven, testing and Git workflow | Each topic has one clear home | | |
+| 6 | Lessons: foundations | Java, Maven, testing and Git workflow | Each topic has one clear home | ✅ | |
 
 ## Stage 2: Kafka basics
 

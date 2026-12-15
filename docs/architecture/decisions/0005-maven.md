@@ -25,7 +25,3 @@ Record java/mvn versions, wrapper distribution identity, plugin/dependency tree 
 ## Validation and review
 
 Official-source review is executed evidence. No pom, Maven wrapper, dependency resolution, unit/integration build or scan ran. P1/P2 verify clean builds and negative configuration cases; P14 verifies independent release gates. Revisit the reference before setup and on support/security changes.
-
-## Evidence
-
-See [task learning record](../../learning-notes/P0/P0-040.md) and [document review](../../testing/evidence/P0-040-review.md).

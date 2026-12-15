@@ -23,7 +23,3 @@
 No endpoint, identity, broker, certificate, authorization policy or encrypted channel exists yet. Hygiene and document review apply now; runtime controls are progressively implemented, with Kafka security concentrated in P9, Kubernetes hardening in P13, and full release security gates in P14. Earlier phases must state their unimplemented controls and cannot expose an intentionally insecure lab to untrusted networks.
 
 Negative tests must fail at the intended layer. Do not disable certificate checks, use broad permissions, print credentials, or use real secrets to make a test convenient. Keep findings and residual risk visible; this plan is not a vulnerability scan or compliance assessment.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-013.md) and [document review](../testing/evidence/P0-013-review.md).
