@@ -97,6 +97,9 @@ jobs:
       - name: Check the Kafka client activities
         shell: bash
         run: bash scripts/lab/check-clients-lesson.sh
+      - name: Check the partition activities
+        shell: bash
+        run: bash scripts/lab/check-partitions-lesson.sh
       - name: Prepare sanitized test artifacts
         if: ${{ always() && steps.checkout.outcome == 'success' }}
         shell: bash
