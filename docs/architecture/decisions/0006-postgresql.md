@@ -25,7 +25,3 @@ Select exact supported PostgreSQL, JDBC, Flyway, Connect and Debezium versions t
 ## Validation and review
 
 P8/P9 test local transaction success/rollback, publisher restart, CDC replay, forbidden cross-service access and compensation. P12 restores and reconciles owned data/publication intent. None of those runtime tests or database configurations exists in P0. Revisit on consistency, support or capture-compatibility changes.
-
-## Evidence
-
-See [task learning record](../../learning-notes/P0/P0-041.md) and [document review](../../testing/evidence/P0-041-review.md).

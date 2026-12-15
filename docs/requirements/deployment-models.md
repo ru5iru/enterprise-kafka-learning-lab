@@ -17,7 +17,3 @@ No cloud provider, managed service, paid resource, cluster distribution, operato
 For every model record setup/start/readiness, synthetic useful operation, restart/state validation, permitted/denied access, rollback, recovery, and explicit destructive teardown consequences. Environment differences must be documented rather than hidden behind a single success label. Failure experiments remain bounded and isolated; intentionally insecure learning services cannot be exposed publicly.
 
 This elaborates the existing Compose-to-Kubernetes decision; scheduled ADRs P0-042/P0-043 record the formal technology rationale. No deployment is performed in P0.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-034.md) and [document review](../testing/evidence/P0-034-review.md).

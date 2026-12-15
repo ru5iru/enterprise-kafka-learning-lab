@@ -23,7 +23,3 @@ Choose exact compatible Engine/Compose/image pins at host setup; record resource
 ## Validation and review
 
 Future evidence must demonstrate clean setup, expected connectivity, negative/missing configuration, restart/state recovery, controlled faults and safe teardown. No installation/startup/recovery command ran in P0. Revisit if host constraints or the advanced deployment milestones require a documented change.
-
-## Evidence
-
-See [task learning record](../../learning-notes/P0/P0-042.md) and [document review](../../testing/evidence/P0-042-review.md).

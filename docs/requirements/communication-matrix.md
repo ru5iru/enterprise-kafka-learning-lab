@@ -23,7 +23,3 @@
 This is a conceptual interface inventory, not deployed routes, port assignments, credentials or ACL configuration. No implicit Payment-to-Inventory business call or cross-service SQL interface is permitted. TLS, authentication and authorization remain distinct controls, and every target protection is unimplemented until its scheduled verification.
 
 Review normal event delivery and a forbidden cross-service database/administrative action. Add a new crossing only after documenting its ownership, data, threat, protocol, coupling and test consequences. P0-032 formalizes sync/async decisions; P0-035/P0-036 assess the trust boundaries and threats.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-031.md) and [document review](../testing/evidence/P0-031-review.md).

@@ -12,7 +12,3 @@ Keep the population at 100,000 while varying activity ratio in sensitivity studi
 Later generators must bound threads, outstanding operations and connection pools independently of logical actor count. If host resources cannot sustain this model, run and label a smaller proportional scenario and report the bottleneck. No memory, broker count or service replica estimate follows directly from 5,000 active actors.
 
 Domain guards are 0 <= active actors <= population, with positive activity for a load run. The arithmetic and invalid-range examples are checked in evidence; no users, connections or load test are created here.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-020.md) and [document review](../testing/evidence/P0-020-review.md).

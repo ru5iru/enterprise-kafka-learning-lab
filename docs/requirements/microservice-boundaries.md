@@ -19,7 +19,3 @@ Payment and Inventory consume OrderCreated in distinct groups under ADR-0001. Th
 Build/package/deploy services independently using Maven. Keep event schemas and compatibility policy reviewable; do not share mutable business model libraries to evade contract evolution. Shared test/technical conventions need a concrete stable use case and explicit impact review. Domain data may use the same local database infrastructure for learning only if separate ownership/credentials/access remain enforced; no shared business table contract follows.
 
 A producer or consumer is a capability and does not by itself require a separate service. Exact APIs, schemas, migrations, identities and storage configuration remain assigned to implementation tasks. Review rejects any cross-service SQL access and traces partial failures without claiming atomic multi-service checkout.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-030.md) and [document review](../testing/evidence/P0-030-review.md).

@@ -172,6 +172,6 @@ The plan prioritizes explainable behavior over a vocabulary checklist and uses L
 
 ## Review and references
 
-The [P0-002 learning note](../learning-notes/P0/P0-002.md) records decisions and lessons; the [review evidence](../testing/evidence/P0-002-review.md) records actual checks. P0-001's completed [learning record](../learning-notes/P0/P0-001.md) and charter remain unchanged. The objectives follow the master roadmap, its linked phase descriptions, the architecture baseline, and the SSDLC handbook.
+The P0-002 learning note records decisions and lessons; the review evidence records actual checks. P0-001's completed learning record and charter remain unchanged. The objectives follow the master roadmap, its linked phase descriptions, the architecture baseline, and the SSDLC handbook.
 
 Official pages linked above were consulted on 2026-11-23 for concepts. Their moving documentation versions are not software selections for this lab; compatibility and exact version choices remain assigned to later tasks. Individual experiments require renewed version-specific review when executed.

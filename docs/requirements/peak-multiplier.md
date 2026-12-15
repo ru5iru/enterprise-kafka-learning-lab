@@ -12,7 +12,3 @@ Use a declared five-minute warm-up, a 30-minute baseline observation, the ten-mi
 Preserve payload, key distribution, outcome mix and topology for the controlled comparison. Separate experiments may vary those factors, but must be labeled. Record input/acknowledgement/completion rates, errors, latency, resource use and lag before/during/after the peak. Bound the generator to the isolated host's safe resources; if it saturates, report the reduced scale and bottleneck rather than expanding infrastructure without review.
 
 This peak is not assumed to run all day, and it does not prove the 100,000 population is concurrently active. Retention sizing may use an all-peak-duration bound explicitly as a conservative sensitivity case.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-023.md) and [document review](../testing/evidence/P0-023-review.md).

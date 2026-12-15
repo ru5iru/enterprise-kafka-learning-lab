@@ -31,7 +31,3 @@ Exact Kafka/client versions, supported quorum provisioning mode, image pins and 
 ## Validation and review
 
 P3 proves first-flow observations; P5 studies broker/replica/quorum failure; P6 verifies delivery and side effects; P9/P12/P13 add security/recovery/deployment evidence. This ADR is documentary selection, not a running cluster or tested compatibility matrix. Revisit on support/compatibility changes or a documented architectural need.
-
-## Evidence
-
-See [task learning record](../../learning-notes/P0/P0-038.md) and [document review](../../testing/evidence/P0-038-review.md).

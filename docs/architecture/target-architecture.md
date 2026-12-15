@@ -38,7 +38,3 @@ flowchart LR
 P3 begins with one topic, producer, consumer and broker, learning native clients before Spring Kafka. P4 introduces independent services; P5 studies replication/KRaft; P6-P8 add correctness/contracts/persistence; P9-P12 add security, operations, measurement and recovery; P13-P14 add advanced deployment and release assurance. No technology or service is installed by this document.
 
 Positive review traces one synthetic order to both outcomes and separate notifications. Negative review traces a stopped Payment consumer: Inventory can progress, but no global checkout success is claimed. A database outage affects that service's local transaction boundary and later publication recovery, not another service's direct SQL transaction. Hardware feasibility, exact topology, compatible versions, registry/operator choice, and runtime security guarantees remain unverified. Existing architecture/phase files are preserved; this operational target cites the accepted flow clarification rather than silently editing history.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-008.md) and [document review](../testing/evidence/P0-008-review.md).

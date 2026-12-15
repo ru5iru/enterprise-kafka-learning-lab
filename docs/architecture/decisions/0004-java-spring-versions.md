@@ -33,7 +33,3 @@ Before installation, verify the chosen distribution's acquisition terms and plat
 ## Validation and review
 
 Official-source review is the executed verification; no Java installation, sample compilation, Maven build, integration test or security scan ran. Recheck the pair before implementation and after security/support changes. A changed patch, framework line or dependency override requires updated rationale, source evidence and applicable regression tests. See the task learning note for sources and trade-offs.
-
-## Evidence
-
-See [task learning record](../../learning-notes/P0/P0-039.md) and [document review](../../testing/evidence/P0-039-review.md).

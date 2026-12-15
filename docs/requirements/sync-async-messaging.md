@@ -21,7 +21,3 @@ A slow or stopped consumer accumulates pending work within retention and resourc
 Do not implement a synchronous Payment-to-Inventory call or wait for PaymentCompleted to trigger Inventory. Request timeouts and uncertain producer outcomes must be reported and reconciled using stable identifiers and the later bounded idempotency/retry design. Per-partition ordering must not be promoted to global event ordering.
 
 Exact request timeouts, send acknowledgements, commit/retry settings and event contracts are implementation decisions with their own evidence. P0-026 gives measurement objectives rather than hard-coded client configuration. Positive/negative review checks truthful request results and independent branch progress; no messaging runtime has been executed here.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-032.md) and [document review](../testing/evidence/P0-032-review.md).

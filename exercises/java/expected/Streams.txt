@@ -1,0 +1,2 @@
+paid orders: [order-1]
+history:     {order-1=[Created, Paid], order-2=[Created]}

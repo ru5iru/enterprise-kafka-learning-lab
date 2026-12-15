@@ -25,7 +25,3 @@ Measure attempted/acknowledged/completed/failed work, latency distributions, lag
 P10 follows a known event, stops/slows a branch, observes the unaffected branch and lag/latency/error changes, triggers the scheduled alert, and validates recovery. P11/P12 use these signals to explain capacity and outages. P0 provides documentary review only: no collector, exporter, dashboard, metric, trace, alert or observed runtime behavior is claimed.
 
 The final P0 review checks task/document/evidence completeness, stable roadmap/ledger metadata and publication barriers; it does not certify runtime acceptance or imply separate owner approval of the full planning package. Owner approval of parallel business flow remains specifically documented in ADR-0001.
-
-## Evidence
-
-See [task learning record](../../learning-notes/P0/P0-045.md) and [document review](../../testing/evidence/P0-045-review.md).

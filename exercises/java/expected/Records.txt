@@ -1,0 +1,4 @@
+basket: [book, pen]
+order:  Order[id=order-1, items=[book]]
+equal:  true
+cannot change the order

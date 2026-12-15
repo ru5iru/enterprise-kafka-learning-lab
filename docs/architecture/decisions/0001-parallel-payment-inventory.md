@@ -37,4 +37,4 @@ No cross-service atomicity, delivery guarantee, or completed business workflow f
 
 ## Validation and review
 
-The [simulation scenarios](../../requirements/e-commerce-simulation.md) cover normal, partial failure, interruption, duplicates, and later compensation. Documentary review is in [P0-006 evidence](../../testing/evidence/P0-006-review.md); reasoning is in the [learning note](../../learning-notes/P0/P0-006.md). P4/P6/P8 must later supply runtime observations. Revisit only if a documented learning need justifies changing the dependency, with an ADR superseding this one rather than silently editing history.
+The [simulation scenarios](../../requirements/e-commerce-simulation.md) cover normal, partial failure, interruption, duplicates, and later compensation. Documentary review is in P0-006 evidence; reasoning is in the learning note. P4/P6/P8 must later supply runtime observations. Revisit only if a documented learning need justifies changing the dependency, with an ADR superseding this one rather than silently editing history.

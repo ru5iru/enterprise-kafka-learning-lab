@@ -39,10 +39,6 @@ Expected business rejections need explicit outcome contracts in their implementa
 
 P3 first demonstrates a single producer/consumer message without splitting services. P4 adds this minimal independent flow; P6 measures failures, retries, and duplicate effects; P7 governs contracts; P8 introduces local persistence/Outbox/CDC/compensation. The cost is deliberately incomplete commerce behavior, with the benefit of interpretable experiments and no real financial or communication effects. P0-007 inventories the logical components next.
 
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-006.md) and [document review](../testing/evidence/P0-006-review.md).
-
 ## Resolved source conflict
 
 The owner selected the parallel-flow recommendation on 2026-11-24. [ADR-0001](../architecture/decisions/0001-parallel-payment-inventory.md) records the alternatives, consequences, and interpretation of P4-019/P4-020. The original roadmap is preserved; its task prerequisite chain describes study order, while runtime Inventory consumes OrderCreated independently of Payment.

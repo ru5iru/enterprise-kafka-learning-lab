@@ -2,7 +2,7 @@
 
 **Task:** P0-001 — Define project objectives
 **Baseline date:** 23 November 2026
-**Review state:** Objectives and the completed P0 planning package were self-reviewed through P0-045 on 2026-11-24. See the [phase review and artifact index](../testing/evidence/P0-phase-review.md). Owner approval of the parallel flow is recorded in ADR-0001; separate owner approval of the full planning package is not claimed.
+**Review state:** Objectives and the completed P0 planning package were self-reviewed through P0-045 on 2026-11-24. See the phase review and artifact index. Owner approval of the parallel flow is recorded in ADR-0001; separate owner approval of the full planning package is not claimed.
 **System state:** Planning scaffold; no application or infrastructure is implemented.
 
 ## Purpose and intended value
@@ -56,4 +56,4 @@ Those tasks are future work. This objectives document is one component of the ev
 
 ## P0-001 review and evidence
 
-The task acceptance criterion is to document the concept/decision, rationale, and implications in a relevant project file. Its verification method permits self-review against the phase objectives. The six objectives above provide that work product; see the [task learning record](../learning-notes/P0/P0-001.md) and [document review and integrity evidence](../testing/evidence/P0-001-review.md) for the actual review, limitations, and checks. No independent peer approval is claimed.
+The task acceptance criterion is to document the concept/decision, rationale, and implications in a relevant project file. Its verification method permits self-review against the phase objectives. The six objectives above provide that work product; see the task learning record and document review and integrity evidence for the actual review, limitations, and checks. No independent peer approval is claimed.

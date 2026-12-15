@@ -29,7 +29,3 @@ flowchart LR
 All boundaries are conceptual; none is enforced by this document. Assets include synthetic record/state correctness, offsets/progress, cluster metadata, schema/config integrity, administrative credentials/keys, artifacts and evidence. No secret values or real customer data are included. The learner/operator may be one human, but administrative and application authority must remain distinguishable.
 
 P0-036 assesses threats against these crossings. Runtime identity, network, database and evidence controls remain progressive at their owning milestones; host co-location never removes a logical ownership boundary.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-035.md) and [document review](../testing/evidence/P0-035-review.md).

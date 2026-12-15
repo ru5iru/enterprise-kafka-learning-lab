@@ -19,7 +19,3 @@
 A single-broker learning environment has no broker redundancy and is not an HA demonstration. Replication, acknowledgement settings, ISR state, quorum and client behavior jointly affect useful availability; no unconditional loss-free failover is promised. Persistent state and backlog reconciliation must be checked after recovery, not inferred from a green health endpoint.
 
 P0-027 will define a numerical objective and measurement window; P12 will produce observed outage/recovery evidence. Maintenance exclusions must be declared before measurement and both gross and adjusted outcomes disclosed if used. These are planned obligations rather than an SLA or a claim of continuous operation.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-011.md) and [document review](../testing/evidence/P0-011-review.md).

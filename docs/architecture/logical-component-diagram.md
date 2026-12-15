@@ -35,7 +35,3 @@ Solid arrows show business interactions or exclusively owned local storage. Dott
 P3 starts smaller; services P4, replication/control-plane experiments P5, reliability/contracts P6/P7, PostgreSQL/Outbox/CDC P8, security P9, full observability P10 and advanced deployment P13 arrive later. Notification records synthetic effects without a new mandatory shared database. Registry/operator/versions remain later choices.
 
 Review checks four application roles, independent branches, three owned stores and no cross-service SQL edge. Runtime topology, Mermaid rendering, trust enforcement and failure behavior were not executed or observed in P0.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-029.md) and [document review](../testing/evidence/P0-029-review.md).

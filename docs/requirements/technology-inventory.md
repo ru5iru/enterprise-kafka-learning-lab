@@ -33,7 +33,3 @@ An unlisted technology needs a concrete existing learning need, alternatives, ma
 ## Deferred detail
 
 P0-005 elaborates excluded functionality. P0-037-P0-045 record the scheduled core ADRs; P7 owns registry/format selection, and P13 owns supported operator/deployment choices. This file is a planning inventory with no installation, compatibility test, or production readiness claim.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-004.md) and [document review](../testing/evidence/P0-004-review.md).

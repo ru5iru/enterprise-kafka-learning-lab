@@ -31,7 +31,3 @@ Repository-wide tooling may be shared deliberately; business state stays exclusi
 ## Validation and review
 
 Documentary review checks alignment with scope and independent build requirements. P1/P2/P4/P14 later demonstrate build/CI/deployment independence. Revisit if repository size or ownership costs are measured to outweigh learning coherence. No code/build or remote merge is performed by this ADR.
-
-## Evidence
-
-See [task learning record](../../learning-notes/P0/P0-037.md) and [document review](../../testing/evidence/P0-037-review.md).

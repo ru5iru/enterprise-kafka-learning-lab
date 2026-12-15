@@ -1,0 +1,3 @@
+asked to send, not waiting
+stored order-1
+pool closed

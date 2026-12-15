@@ -19,7 +19,3 @@ Each active actor submits **one synthetic order every 300 seconds** on average, 
 Per active actor, order rate is 1/300 orders/s and Kafka publication rate is 3/300 = 0.01 records/s. A 30-minute steady interval implies six orders per active actor under this deterministic average model; the generator must record warm-up and scheduling effects rather than pretend exact steady counts outside the interval.
 
 Duplicates, retry traffic, rejection contracts, DLT/replay, CDC envelope traffic and telemetry are not included in these normal-path rates. Those scenarios must declare added or missing records and downstream effects. Exact serialization and payload limits are defined separately; no event schema or generator is implemented.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-021.md) and [document review](../testing/evidence/P0-021-review.md).

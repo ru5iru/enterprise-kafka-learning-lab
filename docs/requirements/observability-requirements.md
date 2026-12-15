@@ -20,7 +20,3 @@
 Basic diagnostic logging starts with implementation; the integrated metrics/logs/tracing/alert stack is P10. The roadmap names Actuator/JMX, Prometheus/Grafana and OpenTelemetry direction, while versions and the log backend are later choices. There are no running exporters, dashboards or collected traces in P0.
 
 For the negative case, stop Payment while Inventory continues under ADR-0001. Evidence should identify Payment lag/inactivity and Inventory progress rather than declare a globally successful checkout from Order API health. Include failed/timed-out outcomes and recovery observations in reports; no unbounded payload logging or sensitive Kafka header capture is permitted.
-
-## Evidence
-
-See [task learning record](../learning-notes/P0/P0-014.md) and [document review](../testing/evidence/P0-014-review.md).
