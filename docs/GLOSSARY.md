@@ -50,6 +50,10 @@ Short meanings. Lessons explain each idea properly when you reach it.
 | Consumer group | Consumers that share the work of reading a topic |
 | Key | A value that decides which partition a record goes to |
 | Acknowledgement (ack) | The broker's reply that it has a record |
+| Lag | How many records a consumer group is behind the end of the log |
+| Volume | Storage that Docker keeps outside a container, so data survives removing it |
+| Docker Compose | Starts containers described in a YAML file |
+| Log segment | A file on disk that holds a partition's records |
 | KRaft | Kafka's built-in way of managing its cluster |
 | Controller | The part of the cluster that keeps track of brokers, topics and leaders |
 | Replication / leader | Copies of a partition on several brokers / the copy that handles writes |

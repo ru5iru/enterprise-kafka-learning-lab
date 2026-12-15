@@ -138,8 +138,6 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1
-      - name: Probe Compose package
-        run: apt-cache policy docker-compose-v2 docker.io | head -12
       - name: Run the Kafka experiments
         shell: bash
-        run: bash scripts/lab/explore-kafka.sh
+        run: bash scripts/lab/check-kafka-lesson.sh

@@ -14,7 +14,9 @@ apt-get "${options[@]}" update > "$work/update.log" 2>&1 || { tail -n 25 "$work/
 DEBIAN_FRONTEND=noninteractive apt-get "${options[@]}" install --yes --no-install-recommends \
   'docker.io=29.1.3-0ubuntu3~24.04.2' \
   'containerd=2.2.1-0ubuntu1~24.04.4' \
-  'runc=1.3.4-0ubuntu1~24.04.1' > "$work/install.log" 2>&1 || { tail -n 25 "$work/install.log" >&2; exit 1; }
+  'runc=1.3.4-0ubuntu1~24.04.1' \
+  'docker-compose-v2=2.40.3+ds1-0ubuntu1~24.04.1' > "$work/install.log" 2>&1 || { tail -n 25 "$work/install.log" >&2; exit 1; }
 systemctl enable --now docker
 docker version --format 'Client {{.Client.Version}}; Server {{.Server.Version}}'
-dpkg-query -W -f='${Package} ${Version}\n' docker.io containerd runc
+docker compose version
+dpkg-query -W -f='${Package} ${Version}\n' docker.io containerd runc docker-compose-v2
