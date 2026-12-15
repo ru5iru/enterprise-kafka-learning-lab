@@ -4,7 +4,8 @@ set -euo pipefail
 # Run inside Ubuntu WSL as root. Keep the Windows workstation unchanged.
 readonly version='25.0.5.1'
 readonly destination="/opt/kafka-lab/jdk-${version}"
-readonly url='https://download.oracle.com/java/25/latest/jdk-25_linux-x64_bin.tar.gz'
+# Use the versioned archive: the "latest" link changes with each patch and no longer matches the checksum.
+readonly url="https://download.oracle.com/java/25/archive/jdk-${version}_linux-x64_bin.tar.gz"
 readonly checksum='3d40d69461200594380ac84c17be6224539022028730cffe043ac70c41ffd1d5'
 
 [[ $(id -u) == 0 ]] || { echo 'Run this installer as root inside Ubuntu WSL.' >&2; exit 1; }

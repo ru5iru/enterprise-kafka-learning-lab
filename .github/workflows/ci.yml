@@ -1,6 +1,8 @@
 name: Lab CI
 on:
+  # Branches are checked through their pull request; pushes are checked on main only.
   push:
+    branches: [main]
     paths:
       - '.github/workflows/**'
       - 'pom.xml'
