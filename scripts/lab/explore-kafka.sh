@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Runs the experiments of lesson 5 and prints every command with its real output.
+set -uo pipefail
+cd "$(dirname "$0")/../.."
+compose=(docker compose -f infrastructure/compose/kafka.yml)
+k=scripts/lab/kafka.sh
+step() { printf '\n=== %s\n$ %s\n' "$1" "$2"; }
+run() { step "$1" "${*:2}"; "${@:2}" 2>&1; echo "[exit $?]"; }
+"${compose[@]}" down -v >/dev/null 2>&1
+run 'start the broker' "${compose[@]}" up -d --wait
+run 'status' "${compose[@]}" ps
+run 'topics before' $k kafka-topics.sh --list
+run 'create topic' $k kafka-topics.sh --create --topic orders --partitions 1
+run 'list topics' $k kafka-topics.sh --list
+run 'describe' $k kafka-topics.sh --describe --topic orders
+step 'typo topic' "echo hello | kafka.sh kafka-console-producer.sh --topic ordres"
+echo hello | $k kafka-console-producer.sh --topic ordres 2>&1 | head -5; echo "[exit ${PIPESTATUS[1]}]"
+step 'produce three' "printf 'first\nsecond\nthird\n' | kafka.sh kafka-console-producer.sh --topic orders"
+printf 'first\nsecond\nthird\n' | $k kafka-console-producer.sh --topic orders 2>&1; echo "[exit $?]"
+run 'consume from beginning' $k kafka-console-consumer.sh --topic orders --from-beginning --max-messages 3 --timeout-ms 10000
+run 'consume again' $k kafka-console-consumer.sh --topic orders --from-beginning --max-messages 3 --timeout-ms 10000
+run 'consume without from-beginning' $k kafka-console-consumer.sh --topic orders --timeout-ms 8000
+step 'keyed produce' "printf 'alice:paid\nbob:paid\nalice:shipped\n' | kafka.sh kafka-console-producer.sh --topic orders --property parse.key=true --property key.separator=:"
+printf 'alice:paid\nbob:paid\nalice:shipped\n' | $k kafka-console-producer.sh --topic orders --property parse.key=true --property key.separator=: 2>&1; echo "[exit $?]"
+run 'consume with details' $k kafka-console-consumer.sh --topic orders --from-beginning --max-messages 6 --timeout-ms 10000 --property print.offset=true --property print.key=true --property print.timestamp=false
+run 'consume in a group' $k kafka-console-consumer.sh --topic orders --group readers --from-beginning --max-messages 6 --timeout-ms 10000
+run 'group state' $k kafka-consumer-groups.sh --describe --group readers
+run 'files on disk' "${compose[@]}" exec -T kafka ls -l /var/lib/kafka/data/orders-0
+run 'restart' "${compose[@]}" restart kafka
+run 'wait healthy' "${compose[@]}" up -d --wait
+run 'after restart' $k kafka-console-consumer.sh --topic orders --from-beginning --max-messages 6 --timeout-ms 10000
+run 'stop and keep data' "${compose[@]}" down
+run 'start again' "${compose[@]}" up -d --wait
+run 'data survived' $k kafka-topics.sh --list
+run 'stop and delete data' "${compose[@]}" down -v
+run 'start again' "${compose[@]}" up -d --wait
+run 'data gone' $k kafka-topics.sh --list
+"${compose[@]}" logs kafka 2>&1 | tail -5
+"${compose[@]}" down -v >/dev/null 2>&1
