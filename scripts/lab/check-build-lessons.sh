@@ -32,7 +32,7 @@ expect 'spring-boot-starter-webmvc:jar:4.2.0:compile' "$work/starters"
 expect 'spring-boot-starter-webmvc-test:jar:4.2.0:test' "$work/starters"
 
 printf '\n### One test class\n'
-sh mvnw test -Dtest=LearningObjectiveControllerTest >"$work/one.log" 2>&1 || { cat "$work/one.log"; exit 1; }
+sh mvnw test -pl applications/lab-starter -Dtest=LearningObjectiveControllerTest >"$work/one.log" 2>&1 || { cat "$work/one.log"; exit 1; }
 grep -E 'Tests run: [0-9]+, Failures: 0, Errors: 0, Skipped: 0$|BUILD SUCCESS' "$work/one.log" | tee "$work/one"
 expect 'Tests run: 13, Failures: 0, Errors: 0, Skipped: 0' "$work/one"
 

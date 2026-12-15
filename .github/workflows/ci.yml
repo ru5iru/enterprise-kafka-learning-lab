@@ -94,6 +94,9 @@ jobs:
       - name: Check the Java, Maven and test activities
         shell: bash
         run: bash scripts/wsl/lab.sh bash scripts/lab/check-build-lessons.sh
+      - name: Check the Kafka client activities
+        shell: bash
+        run: bash scripts/lab/check-clients-lesson.sh
       - name: Prepare sanitized test artifacts
         if: ${{ always() && steps.checkout.outcome == 'success' }}
         shell: bash

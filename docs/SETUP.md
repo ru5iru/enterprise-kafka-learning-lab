@@ -50,7 +50,8 @@ bash scripts/wsl/lab.sh sh mvnw clean verify
 ```
 
 The first run downloads libraries and takes a few minutes. Expect `BUILD SUCCESS` near the end, and
-a line `Tests run: 24, Failures: 0, Errors: 0, Skipped: 0`.
+a line `Tests run: 24, Failures: 0, Errors: 0, Skipped: 0` (the Spring app) and one with `Tests run: 7`
+(the Kafka clients, added in lesson 6).
 
 **7. Install Docker (needed from lesson 5).** Skip this until you reach the Kafka lessons.
 
