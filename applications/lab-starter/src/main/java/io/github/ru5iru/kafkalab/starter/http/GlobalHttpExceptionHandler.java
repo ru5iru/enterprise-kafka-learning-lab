@@ -13,6 +13,7 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import java.net.URI;
+import java.util.stream.Collectors;
 
 @RestControllerAdvice
 public final class GlobalHttpExceptionHandler extends ResponseEntityExceptionHandler {
@@ -48,12 +49,31 @@ public final class GlobalHttpExceptionHandler extends ResponseEntityExceptionHan
                         default -> "The request could not be completed.";
                     };
         }
+        if (status.is4xxClientError()) {
+            // Log the reason so it can be debugged, never the rejected value, path or body.
+            logger.info(
+                    "HTTP_CLIENT_ERROR status="
+                            + status.value()
+                            + " code="
+                            + code
+                            + rejectedFields(exception));
+        }
         var problem = ProblemDetail.forStatusAndDetail(status, detail);
         problem.setType(URI.create("about:blank"));
         problem.setProperty("code", code);
         var responseHeaders = HttpHeaders.copyOf(headers);
         responseHeaders.setContentType(MediaType.APPLICATION_PROBLEM_JSON);
         return super.handleExceptionInternal(exception, problem, responseHeaders, status, request);
+    }
+
+    private static String rejectedFields(Exception exception) {
+        if (!(exception instanceof MethodArgumentNotValidException invalid)) {
+            return "";
+        }
+        return invalid.getBindingResult().getFieldErrors().stream()
+                .map(error -> error.getField() + ":" + error.getCode())
+                .sorted()
+                .collect(Collectors.joining(",", " fields=", ""));
     }
 
     @ExceptionHandler(Exception.class)

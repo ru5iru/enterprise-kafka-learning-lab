@@ -3,12 +3,14 @@ package io.github.ru5iru.kafkalab.starter;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import io.github.ru5iru.kafkalab.starter.learning.LearningGuide;
+import io.github.ru5iru.kafkalab.starter.learning.LearningObjectiveSource;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.BeanCreationException;
 import org.springframework.boot.SpringApplication;
+import org.springframework.boot.context.properties.bind.validation.BindValidationException;
 
 class ApplicationPropertiesTest {
     @Test
@@ -19,7 +21,8 @@ class ApplicationPropertiesTest {
                                 "--spring.main.web-application-type=none",
                                 "--lab.starter.learning-objective=Synthetic CLI objective")) {
             assertEquals(
-                    "Synthetic CLI objective", context.getBean(LearningGuide.class).objective());
+                    "Synthetic CLI objective",
+                    context.getBean(LearningObjectiveSource.class).objective());
         }
     }
 
@@ -52,8 +55,7 @@ class ApplicationPropertiesTest {
     }
 
     private static void assertInvalidObjective(BeanCreationException failure) {
-        var cause =
-                assertInstanceOf(IllegalArgumentException.class, failure.getMostSpecificCause());
-        assertEquals("lab.starter.learning-objective must not be blank", cause.getMessage());
+        var cause = assertInstanceOf(BindValidationException.class, failure.getMostSpecificCause());
+        assertTrue(cause.getMessage().contains("learningObjective"));
     }
 }

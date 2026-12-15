@@ -80,6 +80,19 @@ jobs:
           set -euo pipefail
           bash scripts/wsl/lab.sh sh mvnw -f applications/lab-starter/pom.xml clean verify
           bash scripts/wsl/lab.sh python3 scripts/ci/verify-starter.py
+      # Runs the commands used in the lessons, so their expected output comes from a real run.
+      - name: Walk through the starter app
+        shell: bash
+        run: |
+          set -euo pipefail
+          log=$(mktemp)
+          bash scripts/wsl/lab.sh java -jar applications/lab-starter/target/lab-starter-0.1.0-SNAPSHOT.jar > "$log" 2>&1 &
+          app=$!
+          trap 'kill "$app" 2>/dev/null || true' EXIT
+          curl --silent --output /dev/null --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1:8080/api/learning-objective
+          bash scripts/lab/try-app.sh
+          printf '\n### Application log\n'
+          cat "$log"
       - name: Prepare sanitized test artifacts
         if: ${{ always() && steps.checkout.outcome == 'success' }}
         shell: bash

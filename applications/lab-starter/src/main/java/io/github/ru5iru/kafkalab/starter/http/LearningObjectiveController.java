@@ -1,6 +1,6 @@
 package io.github.ru5iru.kafkalab.starter.http;
 
-import io.github.ru5iru.kafkalab.starter.learning.LearningGuide;
+import io.github.ru5iru.kafkalab.starter.learning.LearningObjectiveSource;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -16,15 +16,15 @@ import java.util.Objects;
 
 @RestController
 public final class LearningObjectiveController {
-    private final LearningGuide guide;
+    private final LearningObjectiveSource source;
 
-    public LearningObjectiveController(LearningGuide guide) {
-        this.guide = Objects.requireNonNull(guide, "guide");
+    public LearningObjectiveController(LearningObjectiveSource source) {
+        this.source = Objects.requireNonNull(source, "source");
     }
 
     @GetMapping(value = "/api/learning-objective", produces = MediaType.APPLICATION_JSON_VALUE)
     public LearningObjectiveResponse learningObjective() {
-        return new LearningObjectiveResponse(guide.objective());
+        return new LearningObjectiveResponse(source.objective());
     }
 
     public record LearningObjectiveResponse(String objective) {}

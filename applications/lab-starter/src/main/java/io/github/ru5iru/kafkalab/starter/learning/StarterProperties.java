@@ -1,12 +1,11 @@
 package io.github.ru5iru.kafkalab.starter.learning;
 
-import org.springframework.boot.context.properties.ConfigurationProperties;
+import jakarta.validation.constraints.NotBlank;
 
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.validation.annotation.Validated;
+
+/** Settings under {@code lab.starter}. The application refuses to start if one is invalid. */
+@Validated
 @ConfigurationProperties(prefix = "lab.starter")
-public record StarterProperties(String learningObjective) {
-    public StarterProperties {
-        if (learningObjective == null || learningObjective.isBlank()) {
-            throw new IllegalArgumentException("lab.starter.learning-objective must not be blank");
-        }
-    }
-}
+public record StarterProperties(@NotBlank String learningObjective) {}
