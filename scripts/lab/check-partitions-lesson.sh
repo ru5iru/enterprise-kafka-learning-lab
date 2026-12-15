@@ -57,12 +57,18 @@ step 'three consumers' 'third consumer joins'
 start_consumer c
 wait_for '1 1 1'
 
+step 'who owns which partition' "kafka.sh kafka-consumer-groups.sh --describe --group team | (ids hidden)"
+$k kafka-consumer-groups.sh --describe --group team 2>/dev/null | awk '$1=="team"{print $1, $2, $3, $4, $5, $6, $7}' | sed -E 's/lab-consumer-[0-9a-f-]+/lab-consumer-<id>/' | sort -k3,3n
+echo "distinct owners: $($k kafka-consumer-groups.sh --describe --group team 2>/dev/null | awk '$1=="team"{print $7}' | sort -u | wc -l)"
+
 step 'new records reach one consumer per partition' 'java -jar JAR produce events 9'
+before_a=$(wc -l <"$logs/a.log"); before_b=$(wc -l <"$logs/b.log"); before_c=$(wc -l <"$logs/c.log")
 java -jar "$jar" produce events 9 2>&1 | tail -1
 sleep 8
 for c in a b c; do
-  printf 'consumer %s read from:' "$c"
-  grep -o 'events-[0-9] offset' "$logs/$c.log" | tail -n +1 | awk '{print $1}' | sort | uniq -c | tr '\n' ' '
+  eval "before=\$before_$c"
+  printf 'consumer %s read:' "$c"
+  tail -n +$((before + 1)) "$logs/$c.log" | grep -o 'events-[0-9] offset' | awk '{print $1}' | sort | uniq -c | tr '\n' ' '
   echo
 done
 
