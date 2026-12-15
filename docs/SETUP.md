@@ -52,6 +52,16 @@ bash scripts/wsl/lab.sh sh mvnw clean verify
 The first run downloads libraries and takes a few minutes. Expect `BUILD SUCCESS` near the end, and
 a line `Tests run: 24, Failures: 0, Errors: 0, Skipped: 0`.
 
+**7. Install Docker (needed from lesson 5).** Skip this until you reach the Kafka lessons.
+
+```bash
+sudo bash scripts/wsl/install-docker.sh
+docker compose version
+```
+
+Expect a line starting `Docker Compose version`. If `systemctl` complains, WSL needs systemd:
+see Microsoft's "Use systemd to manage Linux services with WSL", then restart WSL.
+
 ## macOS or Linux
 
 Not tested by this project. Install a JDK 25, then run `sh mvnw clean verify` from the repository
