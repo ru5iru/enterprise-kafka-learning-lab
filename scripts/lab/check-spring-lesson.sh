@@ -61,8 +61,8 @@ source_file=applications/lab-starter/src/main/java/io/github/ru5iru/kafkalab/sta
 cp "$source_file" "$work/original"
 
 printf '\n### Remove @Component from ConfiguredLearningObjective\n'
-sed -i -e '/^@Component$/d' -e '/^import org.springframework.stereotype.Component;$/d' "$source_file"
-sh mvnw -q -f applications/lab-starter/pom.xml -DskipTests package >"$work/build.log" 2>&1 ||
+sed -i '/^@Component$/d' "$source_file"
+sh mvnw -q -f applications/lab-starter/pom.xml -DskipTests -Dspotless.check.skip=true package >"$work/build.log" 2>&1 ||
   { cat "$work/build.log"; exit 1; }
 must_fail_to_start "$jar"
 expect 'LearningObjectiveSource' "$work/fail.log"
