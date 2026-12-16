@@ -103,6 +103,16 @@ jobs:
       - name: Check the Spring Kafka activities
         shell: bash
         run: bash scripts/lab/check-spring-kafka-lesson.sh
+      - name: Check the production basics activities
+        shell: bash
+        run: bash scripts/lab/check-production-lesson.sh
+      - name: Show the image base digests
+        run: |
+          docker image inspect eclipse-temurin:25-jre-noble --format '{{index .RepoDigests 0}}'
+          docker pull -q ghcr.io/aquasecurity/trivy:0.76.1 >/dev/null && docker image inspect ghcr.io/aquasecurity/trivy:0.76.1 --format '{{index .RepoDigests 0}}'
+      - name: Scan the image for known vulnerabilities (report only)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock ghcr.io/aquasecurity/trivy:0.76.1 image --severity HIGH,CRITICAL --ignore-unfixed --scanners vuln kafka-lab/order-service:local | tail -80
       - name: Prepare sanitized test artifacts
         if: ${{ always() && steps.checkout.outcome == 'success' }}
         shell: bash

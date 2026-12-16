@@ -40,5 +40,30 @@ services:
       retries: 20
       start_period: 10s
 
+  # The order application as a container. Start it with: docker compose --profile app up -d --build
+  order-service:
+    profiles: ["app"]
+    build:
+      context: ../../applications/spring-kafka-lab
+    image: kafka-lab/order-service:local
+    container_name: kafka-lab-order-service
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment:
+      # Inside Docker the broker is reached by its service name, on the internal listener.
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    ports:
+      # Only this computer can connect.
+      - "127.0.0.1:8081:8081"
+    # Hardening: nothing to write except /tmp, no extra Linux privileges, no privilege gain.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
 volumes:
   kafka-data:
