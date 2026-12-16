@@ -43,7 +43,12 @@ class KafkaOrderSender implements OrderSender {
                     result.getRecordMetadata().topic(),
                     result.getRecordMetadata().partition(),
                     result.getRecordMetadata().offset());
-        } catch (ExecutionException | TimeoutException failure) {
+        } catch (ExecutionException
+                | TimeoutException
+                | org.apache.kafka.common.KafkaException
+                | org.springframework.kafka.KafkaException failure) {
+            // Two ways to fail: the answer arrives as an error (ExecutionException), or the client
+            // refuses at once because it cannot reach the broker in time (the Kafka exceptions).
             throw new OrderNotStoredException("Kafka did not confirm the order", failure);
         } catch (InterruptedException interrupted) {
             Thread.currentThread().interrupt();
