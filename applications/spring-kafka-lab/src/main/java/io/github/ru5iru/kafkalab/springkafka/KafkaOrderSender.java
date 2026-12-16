@@ -1,0 +1,53 @@
+package io.github.ru5iru.kafkalab.springkafka;
+
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.support.SendResult;
+import org.springframework.stereotype.Component;
+
+import tools.jackson.databind.json.JsonMapper;
+
+import java.util.UUID;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+
+/**
+ * Sends orders with {@link KafkaTemplate}. The template is Spring's wrapper around the producer
+ * from the plain-Java lesson; {@code send} still returns before the broker has answered, so we wait
+ * for the answer here.
+ */
+@Component
+class KafkaOrderSender implements OrderSender {
+    private static final long WAIT_SECONDS = 8;
+
+    private final KafkaTemplate<String, String> template;
+    private final JsonMapper json;
+
+    KafkaOrderSender(KafkaTemplate<String, String> template, JsonMapper json) {
+        this.template = template;
+        this.json = json;
+    }
+
+    @Override
+    public StoredOrder send(OrderRequest request) {
+        String orderId = UUID.randomUUID().toString();
+        String value =
+                json.writeValueAsString(
+                        new OrderEvent(orderId, request.customer(), request.item()));
+        try {
+            SendResult<String, String> result =
+                    template.send(OrderTopics.ORDERS, request.customer(), value)
+                            .get(WAIT_SECONDS, TimeUnit.SECONDS);
+            return new StoredOrder(
+                    orderId,
+                    result.getRecordMetadata().topic(),
+                    result.getRecordMetadata().partition(),
+                    result.getRecordMetadata().offset());
+        } catch (ExecutionException | TimeoutException failure) {
+            throw new OrderNotStoredException("Kafka did not confirm the order", failure);
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new OrderNotStoredException("Interrupted while waiting for Kafka", interrupted);
+        }
+    }
+}
