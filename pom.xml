@@ -28,6 +28,19 @@
         <type>pom</type>
         <scope>import</scope>
       </dependency>
+      <!-- Two libraries that kafka-clients pulls in. The versions Spring Boot manages have known
+           vulnerabilities that the scan in lesson 9 reports; these are the fixed releases.
+           Remove an override once Spring Boot's own version has caught up. -->
+      <dependency>
+        <groupId>at.yawk.lz4</groupId>
+        <artifactId>lz4-java</artifactId>
+        <version>1.11.4</version>
+      </dependency>
+      <dependency>
+        <groupId>org.xerial.snappy</groupId>
+        <artifactId>snappy-java</artifactId>
+        <version>1.1.10.9</version>
+      </dependency>
     </dependencies>
   </dependencyManagement>
   <build>

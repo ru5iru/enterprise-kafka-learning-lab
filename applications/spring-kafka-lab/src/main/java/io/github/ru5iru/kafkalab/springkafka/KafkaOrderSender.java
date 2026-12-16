@@ -1,5 +1,8 @@
 package io.github.ru5iru.kafkalab.springkafka;
 
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
+
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
@@ -22,10 +25,15 @@ class KafkaOrderSender implements OrderSender {
 
     private final KafkaTemplate<String, String> template;
     private final JsonMapper json;
+    private final Counter stored;
+    private final Counter notStored;
 
-    KafkaOrderSender(KafkaTemplate<String, String> template, JsonMapper json) {
+    KafkaOrderSender(
+            KafkaTemplate<String, String> template, JsonMapper json, MeterRegistry meters) {
         this.template = template;
         this.json = json;
+        this.stored = meters.counter("orders.stored");
+        this.notStored = meters.counter("orders.not_stored");
     }
 
     @Override
@@ -38,6 +46,7 @@ class KafkaOrderSender implements OrderSender {
             SendResult<String, String> result =
                     template.send(OrderTopics.ORDERS, request.customer(), value)
                             .get(WAIT_SECONDS, TimeUnit.SECONDS);
+            stored.increment();
             return new StoredOrder(
                     orderId,
                     result.getRecordMetadata().topic(),
@@ -47,10 +56,12 @@ class KafkaOrderSender implements OrderSender {
                 | TimeoutException
                 | org.apache.kafka.common.KafkaException
                 | org.springframework.kafka.KafkaException failure) {
+            notStored.increment();
             // Two ways to fail: the answer arrives as an error (ExecutionException), or the client
             // refuses at once because it cannot reach the broker in time (the Kafka exceptions).
             throw new OrderNotStoredException("Kafka did not confirm the order", failure);
         } catch (InterruptedException interrupted) {
+            notStored.increment();
             Thread.currentThread().interrupt();
             throw new OrderNotStoredException("Interrupted while waiting for Kafka", interrupted);
         }

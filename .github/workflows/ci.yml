@@ -69,6 +69,19 @@ jobs:
           set -euo pipefail
           sudo bash scripts/wsl/install-maven.sh
           bash scripts/wsl/lab.sh mvn --version
+      - name: Download the Maven wrapper's Maven
+        shell: bash
+        run: |
+          # The wrapper downloads Maven on first use and gets HTTP 429 from Maven Central when the
+          # runner is rate-limited. Try Central, then a mirror; the wrapper checks the checksum.
+          for repo in '' 'https://maven-central.storage-download.googleapis.com/maven2'; do
+            if [[ -n $repo ]]; then export MVNW_REPOURL=$repo; fi
+            if bash scripts/wsl/lab.sh sh mvnw --version; then
+              if [[ -n ${MVNW_REPOURL:-} ]]; then echo "MVNW_REPOURL=$MVNW_REPOURL" >> "$GITHUB_ENV"; fi
+              exit 0
+            fi
+          done
+          exit 1
       - name: Build and test
         shell: bash
         run: bash scripts/wsl/lab.sh sh mvnw clean verify
@@ -103,6 +116,9 @@ jobs:
       - name: Check the Spring Kafka activities
         shell: bash
         run: bash scripts/lab/check-spring-kafka-lesson.sh
+      - name: Check the production basics activities
+        shell: bash
+        run: bash scripts/lab/check-production-lesson.sh
       - name: Prepare sanitized test artifacts
         if: ${{ always() && steps.checkout.outcome == 'success' }}
         shell: bash
