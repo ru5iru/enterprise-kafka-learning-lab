@@ -14,7 +14,7 @@ The [scope boundaries](scope-boundaries.md) and approved roadmap determine admis
 | Spring Boot and Spring Kafka | Application conventions and framework messaging after native clients | P2 and later P3 | Selected; compatible versions require P0-039 review |
 | Apache Kafka in KRaft mode, Kafka CLI/AdminClient | Records, partitions, groups, replication, metadata control | Single broker P3; advanced cluster P5 | Selected; no ZooKeeper deployment, broker topology/config here |
 | Docker/Compose | Reproducible isolated local runtime | P1 tooling; runtime P2-P3 onward | Selected local-first approach; no stack generated in P0 |
-| JUnit, Mockito, Testcontainers | Unit boundaries and realistic integration evidence | P2 onward as applicable | Roadmap testing approach; test/tool versions selected with builds |
+| JUnit, Mockito, Testcontainers | Unit boundaries and realistic integration evidence | P2 onward as applicable | Roadmap testing approach; task 10 uses `@EmbeddedKafka` instead of Testcontainers ([ADR-0012](../architecture/decisions/0012-spring-kafka-and-embedded-broker.md)) |
 | Schema registry and event serialization/contracts | Compatible independent event evolution | P7 | Capability in scope; format/registry product selected in P7 |
 | PostgreSQL and Flyway | Service-owned relational persistence and migrations | P8 | PostgreSQL selected; exact version and migration setup later |
 | Kafka Connect and Debezium | Outbox/CDC integration experiments | P8 | Baseline integration direction; compatible connector versions later |

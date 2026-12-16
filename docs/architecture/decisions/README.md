@@ -14,5 +14,6 @@ was a real alternative. Copy [the template](0000-template.md).
 9. [Add security step by step](0009-progressive-security.md)
 10. [Observability](0010-observability.md)
 11. [Develop on Windows with WSL](0011-wsl-development-runtime.md)
+12. [Spring Kafka, tested with an embedded broker](0012-spring-kafka-and-embedded-broker.md)
 
 Phase numbers inside these records (P0 to P14) come from an earlier plan.

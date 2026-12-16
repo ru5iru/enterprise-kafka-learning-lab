@@ -63,6 +63,10 @@ for attempt in 1 2 3 4 5 6; do
   sleep 5
 done
 
+for _ in $(seq 1 30); do
+  [[ $(curl -s localhost:8081/orders | grep -o orderId | wc -l) -ge 7 ]] && break
+  sleep 1
+done
 step 'stop the application' 'kill -TERM <pid>'
 kill -TERM "$app_pid"; wait "$app_pid"; echo "[exit $?]"
 app_pid=
