@@ -1,5 +1,12 @@
 # Runs the packaged application. Build the jar first: sh mvnw clean verify
-FROM eclipse-temurin:25-jre-noble
+# The digest fixes exactly which base image we build on. Update it on purpose, not by accident:
+# docker pull eclipse-temurin:25-jre-noble, then read the new digest with docker image inspect.
+FROM eclipse-temurin:25-jre-noble@sha256:22979b66470fe2b26bfe2716793388ddcc131cc6965772f1d0383c8154138fdd
+
+# The scan (lesson 9) found a fixed glibc security problem that the base image does not yet have.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends --only-upgrade libc6 libc-bin locales \
+ && rm -rf /var/lib/apt/lists/*
 
 # A fixed non-root user: if the application is taken over, the attacker is not root.
 RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin app

@@ -78,6 +78,8 @@ run 'who runs it' "${compose[@]}" exec -T order-service id
 run 'can it write to its files?' "${compose[@]}" exec -T order-service touch /app/new-file
 run 'can it write to /tmp?' "${compose[@]}" exec -T order-service touch /tmp/new-file
 run 'image size and user' docker image inspect kafka-lab/order-service:local --format 'size={{.Size}} user={{.Config.User}}'
+step 'scan the image' 'scripts/lab/scan-image.sh'
+scripts/lab/scan-image.sh 2>&1 | grep -vE '^$' | cut -c1-200; echo "scan exit code: ${PIPESTATUS[0]}"
 sleep 1
 fail=0
 expect() { grep -qF -- "$1" "$out" || { echo "LESSON CHECK FAILED: missing: $1" >&2; fail=1; }; }
@@ -86,6 +88,7 @@ expect '"status":"DOWN"'
 expect 'Read-only file system'
 expect 'uid=10001'
 expect 'user=10001'
+expect "scan exit code: 0"
 expect 'orders_stored_total'
 expect '"logger": "io.github.ru5iru.kafkalab.springkafka.OrderListener"'
 if grep -q TIMEOUT "$out"; then echo 'LESSON CHECK FAILED: application did not start' >&2; fail=1; fi
