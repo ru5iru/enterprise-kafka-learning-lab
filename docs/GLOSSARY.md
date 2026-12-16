@@ -63,6 +63,10 @@ Short meanings. Lessons explain each idea properly when you reach it.
 | Rebalance | The group dividing its partitions again after a consumer joins or leaves |
 | Group coordinator | The broker that manages a consumer group's members |
 | Skew | Work spread unevenly, for example because few keys are used |
+| KafkaTemplate | Spring's helper for sending records |
+| Listener container | Spring's poll loop that calls your `@KafkaListener` method |
+| Backoff | The pause and number of retries before giving up on a failing record |
+| Embedded broker | A real Kafka broker started inside a test |
 | KRaft | Kafka's built-in way of managing its cluster |
 | Controller | The part of the cluster that keeps track of brokers, topics and leaders |
 | Replication / leader | Copies of a partition on several brokers / the copy that handles writes |

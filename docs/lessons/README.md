@@ -11,5 +11,6 @@ Read them in order. If Java is new to you, read lesson 2 first. Each has activit
 | [5. Your first Kafka message](05-first-message.md) | 7 |
 | [6. Producer and consumer in Java](06-java-clients.md) | 8 |
 | [7. Partitions, keys and consumer groups](07-partitions-keys-groups.md) | 9 |
+| [8. The same flow in Spring Kafka](08-spring-kafka.md) | 10 |
 
 New lessons follow [the template](TEMPLATE.md).
