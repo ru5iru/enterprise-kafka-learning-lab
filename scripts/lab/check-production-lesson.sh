@@ -87,6 +87,6 @@ expect 'Read-only file system'
 expect 'uid=10001'
 expect 'user=10001'
 expect 'orders_stored_total'
-expect '"log.level": "INFO"'
+expect '"logger": "io.github.ru5iru.kafkalab.springkafka.OrderListener"'
 if grep -q TIMEOUT "$out"; then echo 'LESSON CHECK FAILED: application did not start' >&2; fail=1; fi
 exit $fail
