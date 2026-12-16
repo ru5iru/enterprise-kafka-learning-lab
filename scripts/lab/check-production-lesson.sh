@@ -64,9 +64,9 @@ SPRING_PROFILES_ACTIVE=json java -jar "$jar" >"$app_log" 2>&1 &
 app_pid=$!
 wait_up
 post '{"customer":"alice","item":"book"}' >/dev/null
-sleep 2
+for _ in $(seq 1 30); do grep -q 'processed order' "$app_log" && break; sleep 1; done
 step 'one JSON log line' 'grep "processed order" log | python3 -m json.tool'
-grep '"processed order' "$app_log" | head -1 | python3 -m json.tool
+grep 'processed order' "$app_log" | head -1 | python3 -m json.tool
 kill -TERM "$app_pid"; wait "$app_pid"; app_pid=
 
 step 'build the image' 'docker compose --profile app build order-service'
@@ -87,5 +87,6 @@ expect 'Read-only file system'
 expect 'uid=10001'
 expect 'user=10001'
 expect 'orders_stored_total'
+expect '"log.level": "INFO"'
 if grep -q TIMEOUT "$out"; then echo 'LESSON CHECK FAILED: application did not start' >&2; fail=1; fi
 exit $fail

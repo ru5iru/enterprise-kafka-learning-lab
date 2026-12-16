@@ -108,6 +108,7 @@ jobs:
         run: bash scripts/lab/check-production-lesson.sh
       - name: Show the image base digests
         run: |
+          docker pull -q eclipse-temurin:25-jre-noble >/dev/null
           docker image inspect eclipse-temurin:25-jre-noble --format '{{index .RepoDigests 0}}'
           docker pull -q ghcr.io/aquasecurity/trivy:0.76.1 >/dev/null && docker image inspect ghcr.io/aquasecurity/trivy:0.76.1 --format '{{index .RepoDigests 0}}'
       - name: Scan the image for known vulnerabilities (report only)
